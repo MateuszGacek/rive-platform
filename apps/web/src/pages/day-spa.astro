@@ -1,4 +1,6 @@
 ---
+import DateField from "../components/DateField.astro";
+import { Clock3, ArrowRight } from "@lucide/astro";
 import Site from "../layouts/Site.astro";
 import Reception from "../components/Reception.astro";
 import SpaPrice from "../components/SpaPrice.astro";
@@ -10,11 +12,21 @@ import { buttonClass } from "@rive/shared";
     <div class="day-text">
       <article>
         <h1>Day SPA</h1>
-        <p class="lead">Przyjedź bez noclegu. Wybierz dzień, a potem zadzwoń do recepcji i ustal godzinę, długość wizyty i liczbę osób.</p>
-        <form class="period one" id="spa">
-          <div class="period-field"><label for="day">Dzień wizyty</label><span class="rv-date"><input type="date" name="day" id="day" class="rv-input" required /><span aria-hidden="true" class="selected-day"></span><button type="button" class="rv-date-trigger" aria-haspopup="dialog" aria-label="Kalendarz · Dzień wizyty"></button></span></div>
-          <button type="submit" class={buttonClass("primary","lg")}>Sprawdź dostępność</button>
-          <p class="rv-alert" id="result" role="status" aria-atomic="true" hidden></p>
+        <p class="lead">Wybierz dzień wizyty bez noclegu. Godzinę i liczbę osób ustalisz telefonicznie z recepcją.</p>
+        <form class="period" id="spa">
+          <DateField id="day" label="Dzień wizyty" />
+          <button type="submit" class={buttonClass("primary","lg")}>Sprawdź dostępność <ArrowRight size={18} aria-hidden="true"/></button>
+          <div id="result" role="status" aria-atomic="true" hidden></div>
+          <template id="spa-details">
+            <div class="visit-hours"><Clock3 size={16} aria-hidden="true"/><span></span></div>
+            <strong class="visit-status"></strong>
+            <p class="visit-help"></p>
+            <div class="visit-rates">
+              <span class="rate-label">Cena za osobę</span>
+              <span><b></b> za minutę</span>
+              <span><b></b> za pakiet 4 godz.</span>
+            </div>
+          </template>
         </form>
         <Reception />
       </article>
@@ -46,24 +58,37 @@ import { buttonClass } from "@rive/shared";
       message(result, "Wybierz prawidłowy dzień.", "warning");
       return;
     }
+    result.style.minHeight = result.offsetHeight + "px";
     message(result, "Sprawdzamy terminy…");
     try {
       const response = await api("spaAvailability", { day: day.value });
       if (current !== revision || day.value !== response.day) return;
-      const hours = asDate(response.day) + " · " + response.opens + "–" + response.closes + ". ";
-      const rates = " Jedna osoba płaci " + asMoney(response.minuteRate) + " za minutę lub " +
-        asMoney(response.packagePrice) + " za pakiet 4 godz.";
-      if (response.available) {
-        message(result, hours + "Są wolne terminy dla co najmniej jednej osoby. Dostępność dla grupy potwierdzi recepcja." + rates, "success");
-      } else {
-        message(result, hours + "Brak wolnych terminów. Wybierz inny dzień." + rates, "warning");
-      }
+      const details = byId<HTMLTemplateElement>("spa-details").content.cloneNode(true) as DocumentFragment;
+      details.querySelector(".visit-hours span")!.textContent =
+        asDate(response.day) + " · " + response.opens + "–" + response.closes;
+      details.querySelector(".visit-status")!.textContent = response.available
+        ? "Są wolne terminy" : "Brak wolnych terminów";
+      details.querySelector(".visit-help")!.textContent = response.available
+        ? "Jest miejsce dla co najmniej jednej osoby. Dostępność dla grupy potwierdzi recepcja."
+        : "Wybierz inny dzień w kalendarzu.";
+      const [minute, bundle] = details.querySelectorAll("b");
+      minute.textContent = asMoney(response.minuteRate);
+      bundle.textContent = asMoney(response.packagePrice);
+      result.dataset.tone = response.available ? "success" : "warning";
+      result.replaceChildren(details);
     } catch {
       if (current === revision) message(result, "Nie udało się sprawdzić dostępności. Spróbuj ponownie lub zadzwoń do recepcji.", "error");
+    } finally {
+      if (current === revision) result.style.removeProperty("min-height");
     }
   }
-  day.addEventListener("input", () => { showDay(); revision++; message(result, ""); });
-  day.addEventListener("change", check);
+  day.addEventListener("input", () => {
+    showDay();
+    revision++;
+    result.style.removeProperty("min-height");
+    if (!day.validity.valid) message(result, "");
+    else void check();
+  });
   byId("spa").addEventListener("submit", (event) => {
     event.preventDefault();
     void check();

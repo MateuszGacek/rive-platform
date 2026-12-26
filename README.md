@@ -14,7 +14,7 @@ pnpm start
 ```
 
 - [Strona gościa](http://127.0.0.1:4321/) · wybierz Studio na dwie wolne noce. Złóż zamówienie testowe, skopiuj prywatny link i zasymuluj zaliczkę. Do próby zameldowania wybierz przyjazd na dziś.
-- [Panel](http://127.0.0.1:5173/) · w drugim terminalu uruchom `pnpm run konto reception`. Polecenie wyświetla lokalny adres, hasło i bieżący kod. Przy drugim kroku odśwież sam kod przez `pnpm run code reception`. Role do wyboru to `reception`, `admin`, `housekeeping` i `marketing`. Wyloguj się przez menu konta przed zmianą roli.
+- [Panel](http://127.0.0.1:5173/) · w drugim terminalu uruchom `pnpm run konto reception`. Polecenie wyświetla lokalny adres e-mail i hasło. Role do wyboru to `reception`, `admin`, `housekeeping` i `marketing`. Wyloguj się przez menu konta przed zmianą roli.
 - **Recepcja** · znajdź rezerwację w sekcji Rezerwacje, zamelduj gościa, otwórz Rachunek, dodaj zakupy, przyjmij dopłatę, zamknij rachunek i wymelduj. Zobacz zmianę w sekcji Sprzątanie. Dla wejścia bez noclegu wybierz Day SPA.
 - **Administracja** · sprawdź raport i operacje źródłowe. W Marketingu zmień opis i zdjęcie, a następnie opublikuj lokalnie i odśwież stronę gościa. [Katalog komponentów](http://127.0.0.1:5173/catalog.html) · [OpenAPI](http://127.0.0.1:3100/api/openapi.json).
 

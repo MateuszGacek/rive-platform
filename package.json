@@ -10,7 +10,6 @@
     "typecheck": "pnpm -r run typecheck && tsc -p tests/tsconfig.json",
     "lint": "eslint apps packages scripts tests",
     "konto": "node --import tsx apps/api/src/code.ts --local-account",
-    "code": "pnpm --filter @rive/api code",
     "test": "node scripts/test.mjs",
     "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test"
   },

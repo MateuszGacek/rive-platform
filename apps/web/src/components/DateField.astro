@@ -1,0 +1,13 @@
+---
+import { CalendarDays } from "@lucide/astro";
+interface Props { id: string; label: string }
+const { id, label } = Astro.props;
+---
+<div class="period-field date-field">
+  <label for={id}><CalendarDays size={16} aria-hidden="true" />{label}</label>
+  <span class="rv-date">
+    <input type="date" id={id} name={id} aria-label={label} aria-haspopup="dialog" required class="rv-input" />
+    <span aria-hidden="true" class="selected-day"></span>
+    <button type="button" class="rv-date-trigger" aria-haspopup="dialog" aria-label={"Kalendarz · " + label}></button>
+  </span>
+</div>

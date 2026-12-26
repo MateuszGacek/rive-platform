@@ -8,7 +8,7 @@ import hanken from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-lat
 import "../styles/site.css";
 import "../styles/turn.css";
 import { buttonClass } from "@rive/shared";
-import { Menu } from "@lucide/astro";
+import { Menu, ArrowUpRight, ArrowUp, Phone, Mail, Copy, Check } from "@lucide/astro";
 interface Props {
   title: string;
   description: string;
@@ -16,7 +16,7 @@ interface Props {
   tone?: "dusk" | "wood" | "water" | "mist" | "paper";
 }
 const { title, description, tone = "paper" } = Astro.props;
-const ground = { dusk: "#0c110e", wood: "#1f1610", water: "#1a2119", mist: "#c2d8d3", paper: "#d5e0dc" }[tone];
+const ground = "#faf9f4";
 const links = [
   ["/noclegi/", "Noclegi"],
   ["/day-spa/", "Day SPA"],
@@ -48,33 +48,98 @@ const links = [
       </button>
       <nav id="sections" aria-label="Główna">
         {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a>)}
-        <a href="/noclegi/" class={buttonClass("secondary")}>Sprawdź dostępność</a>
+        <a href="/noclegi/" class={buttonClass("secondary")}>Sprawdź dostępność <ArrowUpRight size={17} aria-hidden="true"/></a>
       </nav>
     </header>
     <main id="tresc" tabindex="-1"><slot /></main>
-    <footer class="end">
-      <a href="/" class="rv-brand" aria-label="rivé — strona główna">rivé</a>
-      <nav aria-label="Informacje dla gości">
-        <a href="/noclegi/">Noclegi</a>
-        <a href="/day-spa/">Day SPA</a>
-        <a href="/kontakt/">Recepcja i kontakt</a>
-        <a href="/kontakt/#newsletter">Newsletter</a>
-      </nav>
-      <nav aria-label="Zasady">
-        <a href="/zasady/#rezerwacje">Warunki rezerwacji</a>
-        <a href="/zasady/#prywatnosc">Prywatność i cookies</a>
-        <a href="/zasady/#pomoc">Reklamacje i pomoc</a>
-      </nav>
-      <p>Wersja lokalna. Zdjęcia i dane są poglądowe.</p>
+    <footer class="end" id="stopka">
+      <div class="footer-links">
+        <div class="footer-reception">
+          <h2>Recepcja rivé</h2>
+          {[
+            { icon: Phone, value: "+48 000 000 000", label: "Skopiuj numer telefonu", success: "Skopiowano numer telefonu" },
+            { icon: Mail, value: "recepcja@example.test", label: "Skopiuj adres e-mail", success: "Skopiowano adres e-mail" },
+          ].map(({ icon: Icon, value, label, success }) => (
+            <div class="footer-contact">
+              <Icon size={18} aria-hidden="true" />
+              {Icon === Phone ? (
+                <button type="button" class="footer-phone" aria-describedby="footer-call-status">{value}</button>
+              ) : <span>{value}</span>}
+              <button type="button" class="copy-contact" aria-label={label} title={label}
+                data-value={value} data-success={success}>
+                <Copy size={17} aria-hidden="true" />
+                <Check size={18} aria-hidden="true" />
+              </button>
+            </div>
+          ))}
+          <span id="footer-call-status" role="status">Dane testowe</span>
+          <a href="/kontakt/#contact">Napisz do recepcji <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </div>
+        <nav aria-label="Pobyt w rivé">
+          <h2>Pobyt</h2>
+          <a href="/noclegi/">Noclegi i ceny</a>
+          <a href="/day-spa/">Day SPA</a>
+          <a href="/#pakiety">Pakiety SPA</a>
+          <a href="/kontakt/#newsletter">Newsletter</a>
+        </nav>
+        <nav aria-label="Informacje dla gości">
+          <h2>Dla gości</h2>
+          <a href="/kontakt/">Kontakt</a>
+          <a href="/zasady/#rezerwacje">Warunki rezerwacji</a>
+          <a href="/zasady/#pomoc">Reklamacje i pomoc</a>
+          <a href="/zasady/#prywatnosc">Prywatność i cookies</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <a href="/" class="rv-brand" aria-label="rivé — strona główna">rivé</a>
+        <span>© {new Date().getFullYear()} · Bielsko-Biała</span>
+        <span class="footer-note">Wersja lokalna. Zdjęcia i dane są poglądowe.</span>
+        <button type="button" class="to-top" aria-label="Wróć na górę strony">
+          Na górę <ArrowUp size={17} aria-hidden="true"/>
+        </button>
+      </div>
     </footer>
     <script>
       import { installCalendar } from "@rive/shared/calendar";
       installCalendar();
+      const contactStatus = document.getElementById("footer-call-status")!;
+      const copyButtons = document.querySelectorAll<HTMLButtonElement>(".copy-contact");
+      let resetCopy: number;
+      function clearCopy() {
+        window.clearTimeout(resetCopy);
+        copyButtons.forEach(button => button.classList.remove("copied"));
+      }
+      copyButtons.forEach(button => button.addEventListener("click", async () => {
+        clearCopy();
+        try {
+          await navigator.clipboard.writeText(button.dataset.value!);
+          button.classList.add("copied");
+          contactStatus.textContent = button.dataset.success!;
+          resetCopy = window.setTimeout(() => {
+            clearCopy();
+            contactStatus.textContent = "Dane testowe";
+          }, 2500);
+        } catch {
+          contactStatus.textContent = "Kopiowanie zablokowane. Zaznacz i skopiuj dane ręcznie.";
+        }
+      }));
+      document.querySelector(".footer-phone")!.addEventListener("click", () => {
+        clearCopy();
+        contactStatus.textContent =
+          "Symulacja połączenia z recepcją. Połączenia telefoniczne są wyłączone.";
+      });
       const mast = document.querySelector<HTMLElement>(".mast")!;
+      document.querySelector(".to-top")!.addEventListener("click", () => {
+        mast.querySelector<HTMLAnchorElement>(".signature")!.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      });
       function updateHeader() { mast.classList.toggle("scrolled", window.scrollY > 8); }
       updateHeader();
       window.addEventListener("scroll", updateHeader, { passive: true });
-      new ResizeObserver(() => document.documentElement.style.setProperty("--mast-height", mast.offsetHeight + "px")).observe(mast);
+      new ResizeObserver(() => {
+        const offset = Math.max(0, mast.getBoundingClientRect().top);
+        document.documentElement.style.setProperty("--mast-height", mast.offsetHeight + offset + "px");
+      }).observe(mast);
       document.querySelector(".skip")!.addEventListener("click", (event) => {
         event.preventDefault();
         const content = document.getElementById("tresc")!;

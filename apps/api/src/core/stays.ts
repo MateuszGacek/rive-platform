@@ -110,7 +110,17 @@ export const calendar: Action<'calendar'> = async (db, { from }, ctx) => {
   const days = Array.from({ length: 14 }, (_, index) => {
     const date = new Date(from + 'T00:00:00Z')
     date.setUTCDate(date.getUTCDate() + index)
-    return { day: date.toISOString().slice(0, 10), studio: 0, apartament: 0 }
+    return {
+      day: date.toISOString().slice(0, 10),
+      studio: 0,
+      apartament: 0,
+      double: 0,
+      standard: 0,
+      garden: 0,
+      deluxe: 0,
+      cabin: 0,
+      chalet: 0,
+    }
   })
   const free = await freeRooms(db, { from, to: days[1].day, guests: 1 }, ctx, [], true, days.length)
   for (const room of free) days[room.offset][room.pool]++

@@ -9,7 +9,7 @@ import { guestView } from '@rive/shared/core'
 
 export const digest = (value: string) => createHash('sha256').update(value).digest('hex')
 const newToken = () => randomBytes(32).toString('base64url')
-type Extra = Exclude<keyof ExtraInputs, 'login' | 'logout' | 'verify'>
+type Extra = Exclude<keyof ExtraInputs, 'login' | 'logout'>
 type Work = Context & { user?: Staff }
 type Handlers = {
   [K in Extra]: (client: PoolClient, input: ExtraInputs[K], ctx: Work) => Promise<ExtraOutputs[K]>

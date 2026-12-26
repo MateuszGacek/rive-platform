@@ -99,3 +99,15 @@ Podgląd z nagraniami: http://127.0.0.1:4330/m/ (ten sam lokalny serwer).
 **Sprawdzone w Chrome:** 47 testów. Axe bez błędów przy 320, 390, 768, 1024 i 1440 px. Kontrast tekstu zmierzony na zdjęciach w kluczowych miejscach stron. Litery częściowo zasłonięte przez drzewa w „Dzień dobry” i „Recepcja rivé” są zamierzone.
 
 **Niesprawdzone:** Safari, Firefox, fizyczny telefon, wolne łącze i odbiór przez gości.
+
+## Poranek w Beskidach
+
+**Confirmed · właściciel, 2026-12-26.** Poprzedni wariant był zbyt ciemny. Zachowujemy podział pakietów, rozjaśniamy WWW i przebudowujemy kontakt oraz wybór pobytu. Rezerwacja otwiera się w oknie z podsumowaniem. Zakres noclegów odpowiada [ofercie Cezara na Booking.com](https://www.booking.com/hotel/pl/centrum-naturystyczne-cezar-bielsko.pl.html) według publicznej listy typów pokoi odczytanej 2026-12-26. Dla dwóch osób są cztery warianty pokoju (podstawowy, Standard, Deluxe i z widokiem na ogród), studio i domek z jedną sypialnią. Apartament i większy domek mieszczą do sześciu osób.
+
+**Proposed.** Jasne tło, leśna zieleń i dzienne fotografie zastępują zmierzch na pierwszym ekranie. Formularz kontaktowy uwzględnia temat zapytania. Zdjęcia, liczba jednostek i stawki są poglądowe. Dostępność wynika z lokalnego kalendarza.
+
+**Open question.** Do potwierdzenia pozostają rzeczywiste zasoby, taryfy i zdjęcia dla poszczególnych typów.
+
+**Proposed · stopka, 2026-12-26.** Po uwadze właściciela o wyglądzie stopki wspólny układ WWW łączy kontakt z recepcją, nawigację, newsletter i powrót na górę. Znak rivé pojawia się między warstwami fotografii lasu.
+
+**Proposed · druga wersja stopki, 2026-12-26.** Właściciel wskazał problemy z użytecznością. Na szerokości 1440 px poprzednia panorama zajmowała 432 z 751 px. Zastąpiliśmy ją wąskim kadrem, żeby zmieścić bezpośredni kontakt, terminy i pomoc. [NN/g](https://www.nngroup.com/articles/footers/) opisuje szukanie kontaktu i dalszej nawigacji na końcu strony. [Poziom 511](https://www.poziom511.pl/) i [Hotel Skalite](https://hotelskalite.pl/) pokazują dane recepcji obok informacji o pobycie. Przegląd publicznych stron z 2026-12-26. Telefon w rivé działa w trybie symulacji.

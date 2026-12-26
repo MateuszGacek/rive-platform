@@ -4,8 +4,6 @@ import { type Action, type Context, lockInventory, requireThat } from './common.
 import { postSale } from './ledger.js'
 
 const products: Pick<CatalogItem, 'id' | 'name' | 'category'>[] = [
-  { id: 'studio', name: 'Studio · jednostka za noc', category: 'stay' },
-  { id: 'apartament', name: 'Apartament · jednostka za noc', category: 'stay' },
   { id: 'package', name: 'Pakiet SPA · 4 godziny', category: 'spa' },
   { id: 'minute', name: 'SPA · minuta', category: 'spa' },
   { id: 'coffee', name: 'Kawa', category: 'pos' },
@@ -33,7 +31,13 @@ export const catalog: Action<'catalog'> = async (db, _, ctx) => {
     FROM history WHERE version >= coalesce(carried,1) ORDER BY id, version DESC`,
     [ctx.now],
   )
-  const items = products.map((product) => {
+  const rooms = await db.query<{ id: string; name: string }>('SELECT id,name FROM room_types ORDER BY id')
+  const stays = rooms.rows.map(({ id, name }) => ({
+    id,
+    name: name + ' · jednostka za noc',
+    category: 'stay' as const,
+  }))
+  const items = [...stays, ...products].map((product) => {
     const price = rows.find((p) => p.id === product.id)
     requireThat(price, 'CATALOG', 'Nie udało się odczytać pełnego cennika.', 503)
     return { ...product, ...price }

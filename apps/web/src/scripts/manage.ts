@@ -1,3 +1,4 @@
+import { lodging } from '@rive/shared';
 import { api, type GuestBooking, type Outputs } from "@rive/shared";
 import { localV1 } from "../local-v1";
 import { asDate, asMoney, byId, explain, message, moveTo, bindDates, plusDays, today, attempt, privateAccess } from "./forms";
@@ -47,7 +48,7 @@ function render(booking: Outputs["guestBooking"]) {
   message(status, description, tone);
   byId("guest").textContent = booking.name;
   byId("version").textContent = booking.terms;
-  byId("lodging").textContent = booking.pool === "studio" ? "Studio" : "Apartament";
+  byId("lodging").textContent = booking.pool === "spa" ? "Day SPA" : lodging[booking.pool];
   byId("dates").textContent = asDate(booking.from) + " – " + asDate(booking.to);
   byId("number").textContent = String(booking.guests);
   byId("price").textContent = asMoney(booking.total);
@@ -70,7 +71,7 @@ function render(booking: Outputs["guestBooking"]) {
   );
   if (original) {
     byId("original-terms").textContent = [
-      original.pool === "studio" ? "Studio" : "Apartament",
+      lodging[original.pool],
       asDate(original.from) + " – " + asDate(original.to),
       original.guests + " os.", asMoney(original.total) + " brutto",
       "zaliczka " + asMoney(original.deposit), "warunki " + original.terms,

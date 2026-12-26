@@ -19,3 +19,9 @@ Acceptance: verify the actual guest booking flow, navigation on scroll and mobil
   Próba z dwoma oknami i przewijaniem wnętrza. Przy klasycznym pasku 15 px położenie karty 120,5 px i scrollY 100 px zachowane po otwarciu, próbie przewinięcia tła i zamknięciu. [Dowód](../../tests/owner-review.spec.ts)
 - [x] **Scrollbar visual system:** style scrollbars consistently on all relevant scrollable surfaces (root, tables, sidebar, dropdowns, modal content) using shared tokens for thumb/track and compatible CSS. Keep them discoverable, usable, accessible in high-contrast settings, and respect platform overlay scrollbars; no forced thick scrollbar or horizontal overflow. Test both applications.
   Kolory we wspólnym CSS, przewijanie długiego kalendarza i systemowe kolory w forced-colors. [Dowód](../../tests/owner-review.spec.ts)
+
+## Wybór dat na stronie gościa · 2026-12-26
+
+**Confirmed · właściciel.** Ujednolicić pola daty i listy wyboru. W Day SPA trudno odczytać wynik i wybrać dzień.
+
+**Proposed · wersja lokalna.** Wspólne pole daty dla wyszukiwania noclegów, zmiany rezerwacji i Day SPA. Całe pole otwiera kalendarz obok daty lub u dołu małego ekranu. Wynik Day SPA pokazuje osobno godziny, dostępność i stawki za osobę. [Pola daty](../../apps/web/src/components/DateField.astro) · [Day SPA](../../apps/web/src/pages/day-spa.astro)

@@ -1,5 +1,4 @@
 import { test, expect, type Page } from '@playwright/test'
-import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
 const panel = 'http://127.0.0.1:5174'
@@ -13,15 +12,6 @@ async function openAdmin(page: Page) {
   await page.getByLabel('Adres e-mail').fill(account.email)
   await page.getByLabel('Hasło').fill(account.password)
   await page.getByRole('button', { name: 'Zaloguj się' }).click()
-  const code = page.getByLabel('Kod weryfikacyjny')
-  await code.waitFor()
-  const output = execFileSync(process.execPath, ['--import', 'tsx', 'src/code.ts', 'admin'], {
-    cwd: 'apps/api',
-    env: { ...process.env, RIVE_DB: 'rive_test' },
-    encoding: 'utf8',
-  })
-  await code.fill(output.trim().slice(-6))
-  await page.getByRole('button', { name: 'Potwierdź' }).click()
   await page.getByRole('heading', { name: 'Dziś w rivé' }).waitFor()
 }
 

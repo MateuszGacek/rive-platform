@@ -147,12 +147,48 @@ function openCalendar(input: HTMLInputElement, trigger: HTMLElement) {
     )
       dialog.close()
   }
-  dialog.onclose = () => dialog.remove()
+  const anchor = input.closest<HTMLElement>('.date-field')
+  function position() {
+    if (!anchor) return
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      dialog.style.removeProperty('inset')
+      return
+    }
+    const rect = anchor.getBoundingClientRect()
+    const gap = 10
+    const width = dialog.offsetWidth
+    const height = dialog.offsetHeight
+    const right = document.documentElement.clientWidth - width - gap
+    const bottom = window.innerHeight - height - gap
+    let left = rect.left
+    let top = rect.bottom + gap
+    if (top > bottom) {
+      if (rect.top >= height + gap * 2) {
+        top = rect.top - height - gap
+      } else {
+        left = rect.left >= width + gap * 2 ? rect.left - width - gap : rect.right + gap
+        top = rect.top + (rect.height - height) / 2
+      }
+    }
+    dialog.style.inset = Math.max(gap, Math.min(top, bottom)) + 'px auto auto ' +
+      Math.max(gap, Math.min(left, right)) + 'px'
+  }
+  const observer = new ResizeObserver(position)
+  dialog.onclose = () => {
+    observer.disconnect()
+    window.removeEventListener('resize', position)
+    dialog.remove()
+  }
   const initial = selected || today
   draw(initial < min ? min : initial > max ? max : initial)
   document.body.append(dialog)
   trigger.focus({ preventScroll: true })
   dialog.showModal()
+  if (anchor) {
+    position()
+    observer.observe(dialog)
+    window.addEventListener('resize', position)
+  }
   grid.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus()
 }
 
@@ -160,12 +196,16 @@ export function installCalendar() {
   document.addEventListener('click', (event) => {
     const target = event.target as Element
     const button = target.closest<HTMLElement>('.rv-date-trigger')
-    const field = target.closest('.rv-date')
+    const field = target.closest('.date-field') ?? target.closest('.rv-date')
     const input = field?.querySelector<HTMLInputElement>('input')
-    if (!input || input.disabled || input.readOnly || (!button && target !== input)) return
+    if (!field || !input || input.disabled || input.readOnly) return
+    const guestField = field.matches('.date-field')
+    if (!guestField && !button && target !== input) return
     if (target === input && input.type === 'datetime-local') return
     event.preventDefault()
-    openCalendar(input, button ?? input)
+    // Return pointer users to the trigger so the browser does not select a native date segment.
+    const trigger = guestField ? field.querySelector<HTMLElement>('.rv-date-trigger') : button
+    openCalendar(input, trigger ?? input)
   })
   document.addEventListener('keydown', (event) => {
     const input = event.target
@@ -179,7 +219,7 @@ export function installCalendar() {
     if (
       event.key === 'F4' ||
       (event.altKey && event.key === 'ArrowDown') ||
-      (input.type === 'date' && event.key === ' ')
+      (input.type === 'date' && (event.key === ' ' || (event.key === 'Enter' && input.closest('.date-field'))))
     ) {
       event.preventDefault()
       openCalendar(input, input)

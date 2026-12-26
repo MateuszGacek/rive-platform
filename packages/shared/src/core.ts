@@ -1,7 +1,8 @@
 import { z } from 'zod'
+import { poolIds } from './lodging.js'
 
 const id = z.string().trim().min(1).max(100)
-const pool = z.enum(['studio', 'apartament'])
+const pool = z.enum(poolIds)
 const day = z.iso.date()
 const time = z.iso.time({ precision: -1 })
 const timestamp = z.iso.datetime({ offset: true })
@@ -301,7 +302,7 @@ type Results = {
   catalog: { items: CatalogItem[] }
   setPrice: { items: CatalogItem[] }
   availability: Availability
-  calendar: { days: { day: string; studio: number; apartament: number }[] }
+  calendar: { days: ({ day: string } & Record<PoolId, number>)[] }
   reprice: { available: boolean; total: number }
   spaAvailability: SpaAvailability
   expire: { count: number; now: string }

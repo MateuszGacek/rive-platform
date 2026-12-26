@@ -9,11 +9,11 @@ import { localV1 } from "../local-v1";
   <div class="approach">
     <section class="hero" aria-labelledby="welcome">
       <picture class="house">
-        <source media="(max-width: 640px)" srcset="/images/forest-phone.webp" width="960" height="1439" />
-        <img class="hero-photo" fetchpriority="high" src="/images/forest-wide.webp" width="2400" height="1600" alt="Oświetlony drewniany dom w lesie o zmierzchu, przed nim ognisko" />
+        <img class="hero-photo" fetchpriority="high" src="/images/hero.jpg" width="2400" height="1600" alt="Ścieżka w lesie w promieniach porannego słońca" />
       </picture>
       <div class="hero-content">
-        <h1 id="welcome">Zatrzymaj się bliżej natury</h1>
+        <p class="eyebrow">Bielsko-Biała · Beskidy</p>
+        <h1 id="welcome">Zatrzymaj się<br/><em>bliżej natury</em></h1>
         <Period />
       </div>
     </section>
@@ -21,18 +21,19 @@ import { localV1 } from "../local-v1";
       <img src="/images/room.webp" alt="" width="2000" height="1332" />
       <div>
         <h2>Noclegi</h2>
-        <p>Studio dla dwóch osób albo apartament dla czterech. Wybierz daty, a pokażemy koszt całego pobytu.</p>
+        <p>Pokoje, studio, apartament i domki wśród drzew. Znajdź miejsce dla siebie lub zaplanuj pobyt dla całej szóstki.</p>
         <span class="go">Sprawdź noclegi</span>
       </div>
     </a>
   </div>
 
   <section class="rooms" aria-labelledby="rooms-title">
-    <h2 id="rooms-title">Przyjeżdżacie we dwoje czy we czworo?</h2>
+    <h2 id="rooms-title">Wybierz swój nocleg</h2>
     <div class="pair">
       {[
         ["studio", "Studio", "Dla dwóch osób", 2, "/images/studio.webp"],
-        ["apartament", "Apartament", "Dla czterech osób", 4, "/images/suite.webp"],
+        ["apartament", "Apartament", "Do sześciu osób", 6, "/images/suite.webp"],
+        ["chalet", "Domek", "Do sześciu osób", 6, "/images/chalet.jpg"],
       ].map(([pool, name, size, guests, photo]) => (
         <a class="room" data-pool={pool} data-guests={guests} href={"/noclegi/?guests=" + guests}>
           <img src={photo as string} alt="" width="1300" height="1625" loading="lazy" />
@@ -44,6 +45,7 @@ import { localV1 } from "../local-v1";
         </a>
       ))}
     </div>
+    <a class={buttonClass("secondary")} href="/noclegi/">Zobacz wszystkie noclegi →</a>
   </section>
 
   <section class="tub" aria-labelledby="spa-title">
@@ -118,7 +120,7 @@ import { localV1 } from "../local-v1";
       await Promise.all([...document.querySelectorAll<HTMLAnchorElement>(".room")].map(async (room) => {
         const guests = Number(room.dataset.guests);
         const line = room.querySelector<HTMLElement>(".room-price")!;
-        room.href = "/noclegi/?" + new URLSearchParams({ ...period, guests: String(guests) });
+        room.href = "/noclegi/?" + new URLSearchParams({ ...period, pool: room.dataset.pool!, guests: String(guests) });
         try {
           const { offers } = await api("availability", { ...period, guests });
           if (current !== revision) return;

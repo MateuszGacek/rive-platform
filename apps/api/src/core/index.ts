@@ -1,3 +1,4 @@
+import { lodging } from '@rive/shared'
 import type { PoolClient } from 'pg'
 import type { CoreInputs } from '@rive/shared/core'
 import { type Action, type Context, localDay, lockInventory, recordTerms, rooms } from './common.js'
@@ -106,6 +107,28 @@ export const coreActions: { [K in keyof CoreInputs]: Action<K> } = {
   spaResume,
 }
 
+// Extend existing local installations once per missing type, preserving edited rates.
+export async function seedLodging(db: PoolClient) {
+  await db.query("UPDATE room_types SET capacity=6 WHERE id='apartament' AND capacity=4")
+  const samples = [
+    ['double', 'P01', 2, 31000],
+    ['standard', 'P02', 2, 35000],
+    ['garden', 'P03', 2, 41000],
+    ['deluxe', 'P04', 2, 47000],
+    ['cabin', 'D01', 2, 55000],
+    ['chalet', 'D02', 6, 85000],
+  ] as const
+  for (const [pool, room, capacity, nightly] of samples) {
+    await db.query(
+      `WITH added AS (
+      INSERT INTO room_types (id,name,capacity,nightly) VALUES ($1,$2,$3,$4)
+      ON CONFLICT (id) DO NOTHING RETURNING id
+    ) INSERT INTO rooms (id,pool) SELECT $5,id FROM added`,
+      [pool, lodging[pool], capacity, nightly, room],
+    )
+  }
+}
+
 export async function seedCore(db: PoolClient, ctx: Context) {
   await lockInventory(db)
   await priceContext(db, ctx)
@@ -153,7 +176,15 @@ export async function seedCore(db: PoolClient, ctx: Context) {
   )
   await spaReserve(
     db,
-    { day: schedule.day, time: '16:00', minutes: 120, guests: 2, name: 'Grupa Gamma', phone: '000000000' },
+    {
+      day: schedule.day,
+      time: '16:00',
+      minutes: 120,
+      guests: 2,
+      name: 'Grupa Gamma',
+      phone: '000000000',
+    },
     ctx,
   )
+  await seedLodging(db)
 }

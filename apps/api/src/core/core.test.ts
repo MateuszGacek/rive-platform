@@ -65,6 +65,18 @@ after(async () => {
   }
 })
 
+test('R01 six guests can book the large chalet independently of the apartment', async () => {
+  const period = { from: '2027-09-11', to: '2027-09-13', guests: 6 }
+  const { offers } = await run('availability', period)
+  assert.deepEqual(offers.map((offer) => offer.pool).sort(), ['apartament', 'chalet'])
+  const chalet = offers.find((offer) => offer.pool === 'chalet')!
+  const booking = await run('reserve', { ...guest, ...period, pool: chalet.pool, total: chalet.total })
+  assert.equal(booking.pool, 'chalet')
+  const after = await run('availability', period)
+  assert.deepEqual(after.offers.filter((offer) => offer.available).map((offer) => offer.pool), ['apartament'])
+  await assert.rejects(run('reserve', { ...guest, ...period, pool: 'cabin' }), { code: 'POOL' })
+})
+
 test('R01 last studio has a single winner, immutable price, capacity and inventory guards', async () => {
   const quote = await run('availability', { from: guest.from, to: guest.to, guests: 2 })
   const studio = quote.offers.find((o) => o.pool === 'studio')
@@ -522,7 +534,17 @@ test('Staff calendar uses the same nightly inventory, holds, blocks and OTA conf
   const reserved = await run('reserve', stay)
   const { days } = await run('calendar', { from })
   assert.equal(days.length, 14)
-  assert.deepEqual(days[0], { day: from, studio: 0, apartament: 2 })
+  assert.deepEqual(days[0], {
+    day: from,
+    studio: 0,
+    apartament: 2,
+    double: 1,
+    standard: 1,
+    garden: 1,
+    deluxe: 1,
+    cabin: 1,
+    chalet: 1,
+  })
   assert.equal(days[1].studio, 0)
   assert.equal(days[2].studio, 1)
   assert.equal(days.at(-1)?.day, '2027-12-11')

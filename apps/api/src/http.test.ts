@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { setTimeout as delay } from 'node:timers/promises'
-import { access, code } from './accounts.js'
+import { access } from './accounts.js'
 import { database, pool } from './db.js'
 import { web, panel, origin } from './auth.js'
 import type { Inputs, Outputs, Role } from '@rive/shared'
@@ -42,8 +42,6 @@ async function login(role: Role) {
   const call = client(panel)
   const { email, password } = access()[role]
   await call('login', { email, password })
-  await call('dashboard', {}, 401)
-  await call('verify', { code: code(role) })
   assert.equal((await call('me', {})).role, role)
   return call
 }
@@ -81,7 +79,7 @@ test('R07 denies wrong origins, hidden actions, cross-booking, staff role escala
   await client('https://outside.invalid')('availability', reserve, 403)
   await guest('dashboard', {}, 403)
   const unauthorized = client(panel)
-  await unauthorized('verify', { code: '000000' }, 401)
+  await unauthorized('dashboard', {}, 401)
   await unauthorized('staff', {}, 401)
   await unauthorized('login', { email: 'reception@example.invalid', password: 'invalid' }, 401)
   const admin = await login('admin')

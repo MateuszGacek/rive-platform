@@ -1,3 +1,4 @@
+import { poolIds } from '@rive/shared'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -520,7 +521,7 @@ function Calendar() {
           {days.map((row) => (
             <li key={row.day}>
               <time dateTime={row.day}>{weekday.format(new Date(row.day))}</time>
-              {(['studio', 'apartament'] as const).map((pool) => (
+              {poolIds.map((pool) => (
                 <Button
                   key={pool}
                   size="sm"

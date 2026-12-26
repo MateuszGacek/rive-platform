@@ -86,7 +86,6 @@ function Wordmark() {
 }
 
 function SignIn({ success, message }: { success: (user: Staff) => void; message: string }) {
-  const [second, setSecond] = useState(false)
   const [error, setError] = useState(message)
   const [busy, setBusy] = useState(false)
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -96,13 +95,11 @@ function SignIn({ success, message }: { success: (user: Staff) => void; message:
     setBusy(true)
     setError('')
     try {
-      if (second) {
-        await api('verify', { code: value(form, 'code') })
-        success(await who())
-      } else {
-        await api('login', { email: value(form, 'email'), password: String(form.get('password')) })
-        setSecond(true)
-      }
+      await api('login', {
+        email: value(form, 'email'),
+        password: String(form.get('password')),
+      })
+      success(await who())
     } catch (reason) {
       setError(problem(reason))
     } finally {
@@ -113,43 +110,14 @@ function SignIn({ success, message }: { success: (user: Staff) => void; message:
     <main className="sign-in">
       <article className="panel-card flow">
         <Wordmark />
-        <h1>{second ? 'Potwierdź logowanie' : 'Panel pracownika'}</h1>
+        <h1>Panel pracownika</h1>
         <form className="flow" onSubmit={submit}>
-          {second ? (
-            <>
-              <Field
-                label="Kod weryfikacyjny"
-                name="code"
-                autoComplete="one-time-code"
-                inputMode="numeric"
-                autoFocus
-                pattern="[0-9]{6}"
-                maxLength={6}
-                required
-              />
-              <small>Wpisz sześć cyfr z aplikacji uwierzytelniającej.</small>
-            </>
-          ) : (
-            <>
-              <Field label="Adres e-mail" name="email" type="email" autoComplete="username" required />
-              <Field label="Hasło" name="password" type="password" autoComplete="current-password" required />
-            </>
-          )}
+          <Field label="Adres e-mail" name="email" type="email" autoComplete="username" required />
+          <Field label="Hasło" name="password" type="password" autoComplete="current-password" required />
           {error && <Alert tone="error">{error}</Alert>}
           <Button type="submit" loading={busy}>
-            {second ? 'Potwierdź' : 'Zaloguj się'}
+            Zaloguj się
           </Button>
-          {second && (
-            <Button
-              variant="tertiary"
-              onClick={() => {
-                setSecond(false)
-                setError('')
-              }}
-            >
-              Zmień konto
-            </Button>
-          )}
         </form>
         <small>Wersja lokalna · wyłącznie dane testowe</small>
       </article>
@@ -333,7 +301,18 @@ function Workspace({ user, leave }: { user: Staff; leave: (message: string) => v
       )}
     </form>
   )
-  const context = { user, today, data, rooms, open, go, detail, refresh, notice, expired }
+  const context = {
+    user,
+    today,
+    data,
+    rooms,
+    open,
+    go,
+    detail,
+    refresh,
+    notice,
+    expired,
+  }
   const current = overlay?.kind === 'booking' && data?.bookings.find((b) => b.id === overlay.id)
   const room = overlay?.kind === 'room' && rooms.find((unit) => unit.id === overlay.id)
   const headings = {

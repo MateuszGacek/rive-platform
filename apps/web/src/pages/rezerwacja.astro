@@ -1,4 +1,5 @@
 ---
+import DateField from "../components/DateField.astro";
 import Site from "../layouts/Site.astro";
 import Reception from "../components/Reception.astro";
 import { buttonClass } from "@rive/shared";
@@ -49,8 +50,8 @@ import { localV1 } from "../local-v1";
         <summary>Zmień termin pobytu</summary>
         <form class="copy" id="reprice" method="post">
           <div class="fields">
-            <div class="rv-field"><label for="new-from">Nowy przyjazd</label><span class="rv-date"><input type="date" id="new-from" class="rv-input" required /><button type="button" class="rv-date-trigger" aria-haspopup="dialog" aria-label="Kalendarz · Nowy przyjazd"></button></span></div>
-            <div class="rv-field"><label for="new-to">Nowy wyjazd</label><span class="rv-date"><input type="date" id="new-to" class="rv-input" required /><button type="button" class="rv-date-trigger" aria-haspopup="dialog" aria-label="Kalendarz · Nowy wyjazd"></button></span></div>
+            <DateField id="new-from" label="Nowy przyjazd" />
+            <DateField id="new-to" label="Nowy wyjazd" />
           </div>
           <button type="submit" class={buttonClass("secondary")}>Sprawdź nową cenę</button>
           <p id="quote" role="status" hidden class="rv-alert"></p>

@@ -1,3 +1,4 @@
+import { poolIds } from '@rive/shared'
 import { useEffect, useState } from 'react'
 import { api, ApiError, type Booking, type CoreInputs, type PoolId, type Visit } from '@rive/shared'
 import { Alert, Badge, Button, Checkbox, Field, Select, Tabs } from '@rive/shared/ui'
@@ -44,7 +45,7 @@ function StayForm({
   const [to, setTo] = useState(booking?.to ?? addDays(from, 1))
   const [guests, setGuests] = useState(String(booking?.guests ?? 2))
   const [pool, setPool] = useState<PoolId>(
-    firstNight?.pool ?? (booking?.pool === 'apartament' ? 'apartament' : 'studio'),
+    firstNight?.pool ?? (booking && booking.pool !== 'spa' ? booking.pool : 'studio'),
   )
   const [total, setTotal] = useState<number>()
   const [error, setError] = useState('')
@@ -139,8 +140,11 @@ function StayForm({
             value={pool}
             onChange={(e) => setPool(e.target.value as PoolId)}
           >
-            <option value="studio">Studio</option>
-            <option value="apartament">Apartament</option>
+            {poolIds.map((id) => (
+              <option key={id} value={id}>
+                {pools[id]}
+              </option>
+            ))}
           </Select>
           <Field
             name="guests"
@@ -793,8 +797,11 @@ export function ChannelForm({ booking, manual = false }: { booking?: Booking; ma
             required
           />
           <Select name="pool" label="Nocleg" defaultValue={booking?.pool}>
-            <option value="studio">Studio</option>
-            <option value="apartament">Apartament</option>
+            {poolIds.map((id) => (
+              <option key={id} value={id}>
+                {pools[id]}
+              </option>
+            ))}
           </Select>
           <Price label={manual ? 'Cena za noc (zł)' : 'Pełna cena (zł)'} initial={booking?.total} />
           {manual ? (

@@ -1,6 +1,7 @@
-import { access, code } from './accounts.js'
+import { access } from './accounts.js'
 const role = process.argv.slice(2).find((arg) => arg !== '--local-account') ?? 'reception'
-const pin = code(role)
+if (!access()[role])
+  throw Error('Wybierz reception, admin, housekeeping lub marketing po uruchomieniu setup.')
 if (process.argv.includes('--local-account')) {
   if (!process.stdout.isTTY) throw Error('Dane testowe są dostępne tylko w lokalnym terminalu.')
   console.log(
@@ -10,4 +11,3 @@ if (process.argv.includes('--local-account')) {
     access()[role].password,
   )
 }
-console.log(access()[role].email, '· TOTP', pin)

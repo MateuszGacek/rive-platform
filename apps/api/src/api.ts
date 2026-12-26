@@ -43,7 +43,7 @@ const handlers = { ...coreActions, ...operations, reschedule: changeDates }
 const forbidden = 'Brak dostępu do tej operacji.'
 const limits = new Map<string, { count: number; until: number }>()
 function rateLimit(request: Request, action: Action) {
-  const login = action === 'login' || action === 'verify'
+  const login = action === 'login'
   const key = request.socket.remoteAddress + ':' + (login ? 'login' : reads.has(action) ? 'read' : 'write')
   const entry = limits.get(key)
   const window = entry && entry.until > Date.now() ? entry : { count: 0, until: Date.now() + 60000 }
@@ -60,13 +60,9 @@ async function audit(client: Pick<PoolClient, 'query'>, actor: string, action: s
 }
 async function session(req: Request, res: Response, action: keyof typeof authPaths, input: unknown) {
   const result = await identity(authPaths[action], input, req.headers.cookie ?? '')
-  requireThat(result.ok, 'AUTH', 'Sprawdź dane logowania lub aktualny kod.', 401)
-  if (action === 'login') {
-    const data = await result.json()
-    requireThat(data.twoFactorRedirect === true, 'MFA', 'Konto wymaga konfiguracji drugiego składnika.', 403)
-  }
+  requireThat(result.ok, 'AUTH', 'Sprawdź adres e-mail i hasło.', 401)
   const cookies = result.headers.getSetCookie()
-  if (action === 'verify') {
+  if (action === 'login') {
     const cookie = cookies.map((item) => item.split(';')[0]).join('; ')
     await currentUser(cookie)
   }

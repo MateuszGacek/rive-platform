@@ -1,7 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
 const web = 'http://127.0.0.1:4322'
 const panel = 'http://127.0.0.1:5174'
 const credentials = JSON.parse(readFileSync('.local/test-access.json', 'utf8'))
@@ -11,15 +10,6 @@ async function signIn(page: Page, role: string) {
   await page.getByLabel('Adres e-mail').fill(credentials[role].email)
   await page.getByLabel('Hasło').fill(credentials[role].password)
   await byButton(page, 'Zaloguj się').click()
-  const field = page.getByLabel('Kod weryfikacyjny')
-  await field.waitFor()
-  const output = execFileSync(process.execPath, ['--import', 'tsx', 'src/code.ts', role], {
-    cwd: 'apps/api',
-    env: { ...process.env, RIVE_DB: 'rive_test' },
-    encoding: 'utf8',
-  })
-  await field.fill(output.trim().slice(-6))
-  await byButton(page, 'Potwierdź').click()
   await byButton(page, 'Moje konto').waitFor()
 }
 async function audit(page: Page) {
@@ -118,7 +108,7 @@ test('R08 R09 R11 CMS, responsive screens, shared button token, keyboard and acc
   page.on('console', (m) => {
     if (m.text().includes('Content Security Policy')) errs.push(m.text())
   })
-  // Direction A uses Oak for the main action on the guest site. The panel keeps Forest.
+  // The guest site and panel use independent shades of green.
   const checkToken = async (expected: string) => {
     const first = page.locator('.rv-primary:visible').first()
     await first.waitFor()
@@ -132,7 +122,7 @@ test('R08 R09 R11 CMS, responsive screens, shared button token, keyboard and acc
   }
   await page.goto(web)
   await expect(page.locator('#published h2')).toHaveText('Leśne studio')
-  await checkToken('rgb(194, 163, 125)')
+  await checkToken('rgb(34, 77, 60)')
   await page.goto(panel + '/catalog.html')
   await byButton(page, 'Otwórz okno').click()
   await expect(page.getByRole('dialog')).toBeVisible()

@@ -31,7 +31,6 @@ export const policy: Record<Action, Role[] | 'guest' | 'session'> = {
   unsubscribe: 'guest',
   privacyRequest: 'guest',
   login: 'session',
-  verify: 'session',
   logout: 'session',
   me: all,
   reserve: front,
@@ -87,7 +86,7 @@ export const policy: Record<Action, Role[] | 'guest' | 'session'> = {
 }
 export async function currentUser(cookie: string): Promise<Staff> {
   const session = await auth.api.getSession({ headers: new Headers({ cookie }) })
-  requireThat(session?.user.twoFactorEnabled, 'SESSION', 'Zaloguj się do panelu.', 401)
+  requireThat(session?.user, 'SESSION', 'Zaloguj się do panelu.', 401)
   const [staff] = await db.select().from(employees).where(eq(employees.id, session.user.id))
   requireThat(staff?.active, 'ACCESS', 'Konto nieaktywne.', 403)
   return { ...staff, name: session.user.name, email: session.user.email }

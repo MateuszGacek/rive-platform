@@ -83,13 +83,19 @@ export async function initPeriod() {
   const from = form.elements.namedItem("from") as HTMLInputElement;
   const to = form.elements.namedItem("to") as HTMLInputElement;
   const guests = form.elements.namedItem("guests") as HTMLSelectElement;
+  guests.closest("label")?.addEventListener("click", (event) => {
+    if (!event.isTrusted || guests.contains(event.target as Node) || !guests.showPicker || guests.disabled) return;
+    event.preventDefault();
+    guests.focus({ preventScroll: true });
+    guests.showPicker();
+  });
   const query = new URLSearchParams(location.search);
   const day = await today();
   if (!from.value) from.value = query.get("from") ?? "";
   if (!from.value || from.value < day) from.value = day;
   if (!to.value) to.value = query.get("to") ?? "";
   if (!to.value || to.value <= from.value) to.value = plusDays(from.value, 2);
-  if (/^[1-4]$/.test(query.get("guests") ?? "")) guests.value = query.get("guests")!;
+  if (/^[1-6]$/.test(query.get("guests") ?? "")) guests.value = query.get("guests")!;
   bindDates(from, to, day);
   return { form, from, to, guests };
 }

@@ -8,8 +8,7 @@
     "dev": "tsx src/main.ts",
     "worker": "tsx src/worker.ts",
     "migrate": "tsx src/migrate.ts",
-    "seed": "tsx src/seed.ts",
-    "code": "tsx src/code.ts"
+    "seed": "tsx src/seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "12.7.6",
@@ -25,7 +24,6 @@
     "drizzle-orm": "0.45.4",
     "pg-boss": "12.43.0",
     "zod": "4.6.7",
-    "otpauth": "9.6.0",
     "helmet": "9.0.0",
     "@rive/shared": "workspace:*"
   }

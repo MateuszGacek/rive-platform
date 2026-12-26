@@ -1,4 +1,5 @@
 ---
+import { X } from "@lucide/astro";
 import Site from "../layouts/Site.astro";
 import Period from "../components/Period.astro";
 import Reception from "../components/Reception.astro";
@@ -8,14 +9,20 @@ import { localV1 } from "../local-v1";
 ---
 <Site title="Noclegi" tone="wood" description="Wybierz daty, liczbę osób oraz rodzaj noclegu i sprawdź pełny koszt pobytu w rivé.">
   <div class="top">
-    <img src="/images/room.webp" alt="" width="2000" height="1332" fetchpriority="high" />
-    <h1>Twój pobyt w lesie</h1>
+    <p class="eyebrow">Noclegi · Bielsko-Biała</p>
+    <h1>Twój pobyt <em>w lesie</em></h1>
     <Period />
   </div>
   <div class="section flow">
     <noscript>Włącz JavaScript, aby sprawdzić terminy, lub skontaktuj się z recepcją.</noscript>
     <div id="results" class="results" tabindex="-1">
-      <h2 id="period-label">Wybierz termin</h2>
+      <div class="result-head">
+        <h2 id="period-label">Wybierz termin</h2>
+        <div id="filters" role="group" aria-label="Rodzaj noclegu" hidden>
+          {[["all","Wszystkie"],["rooms","Pokoje"],["studio","Studio"],["apartament","Apartament"],["cabins","Domki"]].map(([value,label]) =>
+            <button type="button" value={value} aria-pressed={value === "all" ? "true" : "false"}>{label}</button>)}
+        </div>
+      </div>
       <p id="search-status" class="rv-alert" role="status">Sprawdzamy dostępność…</p>
       <div id="list"></div>
       <template id="row">
@@ -24,21 +31,26 @@ import { localV1 } from "../local-v1";
           <div>
             <h3></h3>
             <p class="capacity"></p>
+            <p class="features"></p>
             <p class="price"><strong></strong> za cały pobyt</p>
             <p class="quote"></p>
           </div>
           <div class="actions">
-            <button type="button" class={buttonClass("primary", "lg")}>Wybierz</button>
+            <button type="button" class={buttonClass("primary", "lg")}>Wybierz →</button>
           </div>
         </article>
       </template>
     </div>
-    <section hidden id="checkout" aria-labelledby="selected">
+    <dialog id="checkout" aria-labelledby="selected">
+      <div class="dialog-bar">
+        <span>Rezerwacja pobytu <small id="quick-price"></small></span>
+        <button type="button" aria-label="Zamknij rezerwację"><X size={21}/></button>
+      </div>
       <form class="split inquiry sheet" id="order" method="post" autocomplete="off">
         <div class="flow">
           <div class="copy">
             <h2 id="selected" tabindex="-1">Twój wybór</h2>
-            <p>To lokalna symulacja. Podaj wyłącznie fikcyjne dane. Płatności są testowe.</p>
+            <p>Symulacja lokalna. Użyj fikcyjnych danych i płatności testowej.</p>
           </div>
           <label class="rv-field">Imię i nazwisko
             <input class="rv-input" name="name" required maxlength="120" placeholder="Gość Testowy" />
@@ -64,6 +76,7 @@ import { localV1 } from "../local-v1";
           </fieldset>
         </div>
         <div class="summary">
+          <img id="preview" alt="" />
           <h3>Podsumowanie</h3>
           <p id="stay"></p>
           <dl>
@@ -81,7 +94,7 @@ import { localV1 } from "../local-v1";
           <p id="order-status" role="status" tabindex="-1" hidden class="rv-alert"></p>
         </div>
       </form>
-    </section>
+    </dialog>
     <div class="copy ask">
       <p>Numer pokoju otrzymasz w recepcji przy zameldowaniu. Wolisz porozmawiać o pobycie?</p>
       <Reception />

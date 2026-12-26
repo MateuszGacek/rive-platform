@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { coreSchemas, type GuestBooking, type Room } from './core.js'
+import { coreSchemas, type PoolId, type GuestBooking, type Room } from './core.js'
 const empty = z.strictObject({})
 const id = z.string().min(1).max(100)
 const token = z.string().regex(/^[A-Za-z0-9_-]{43}$/)
@@ -17,7 +17,6 @@ const publication = z.strictObject({
 export const extraSchemas = {
   clock: empty,
   login: z.strictObject({ email, password: z.string().min(1).max(128) }),
-  verify: z.strictObject({ code: z.string().regex(/^\d{6}$/) }),
   logout: empty,
   me: empty,
   guestReserve: coreSchemas.reserve.extend({
@@ -118,7 +117,7 @@ type Results = {
   guestReserve: { booking: GuestBooking; token: string }
   guestBooking: GuestBooking & {
     original?: Pick<GuestBooking, 'from' | 'to' | 'guests' | 'total' | 'deposit' | 'terms'> & {
-      pool: 'studio' | 'apartament'
+      pool: PoolId
     }
   }
   guestPayment: GuestBooking

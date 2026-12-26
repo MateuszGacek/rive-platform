@@ -1,5 +1,6 @@
 import type { CoreInputs, CoreOutputs } from './core.js'
 import type { ExtraInputs, ExtraOutputs } from './extra.js'
+export { lodging, poolIds } from './lodging.js'
 export type * from './extra.js'
 
 export type * from './core.js'

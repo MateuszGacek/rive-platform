@@ -1,3 +1,4 @@
+import { lodging } from '@rive/shared'
 import type { Booking, Entry, Room } from '@rive/shared/core'
 
 const locale = 'pl-PL'
@@ -48,7 +49,7 @@ export function when(booking: Booking) {
   return dateLabel(booking.from) + ' – ' + dateLabel(booking.to)
 }
 
-export const pools = { studio: 'Studio', apartament: 'Apartament', spa: 'Day SPA' }
+export const pools = { ...lodging, spa: 'Day SPA' }
 export const sources = { phone: 'Telefon', web: 'Strona WWW', ota: 'Booking.com', spa: 'Day SPA' }
 export const roomStatus = { ready: 'Gotowy', dirty: 'Do sprzątania', cleaning: 'Sprzątanie' }
 export const statuses = {

@@ -10,6 +10,10 @@
 
 **Warstwa wizualna WWW · Confirmed, 2026-12-26.** Właściciel wybrał kierunek [A · Światło w lesie](design/visual-directions.md) i zlecił dodanie go do projektu razem z ruchem. Wdrożono lokalnie nowy wygląd wszystkich stron gościa i obrót K3 między stroną główną, Noclegami, Kontaktem i Day SPA. Panel, API i reguły rezerwacji bez zmian. Do odbioru przez właściciela: wygląd, nowe teksty i tempo obrotu. Tego samego dnia właściciel zlecił przebudowę wyglądu całej strony gościa: [etap 4 · od zmierzchu do rana](design/visual-directions.md#etap-4--od-zmierzchu-do-rana). Przebudowa jest lokalna i czeka na odbiór. [Plan](design/visual-plan.md) · [Brief](design/visual-brief.md)
 
+**WWW · 2026-12-26.** Właściciel zlecił rozjaśnienie strony, przebudowę kontaktu, rezerwację w oknie i odtworzenie typów noclegów z Booking.com. [Wersja lokalna do oceny](design/visual-directions.md#poranek-w-beskidach). Punkt wznowienia obejmuje ocenę nowych widoków i weryfikację rzeczywistej liczby jednostek oraz materiałów obiektu.
+
+**Panel · Confirmed, 2026-12-26.** Na życzenie właściciela lokalny sandbox używa e-maila i hasła dla wszystkich czterech ról. [Instrukcja logowania](../README.md#uruchomienie) · [Decyzja o 2FA dla produkcji](decisions/0001-product-and-technical-foundation.md). Punkt wznowienia to ocena panelu przez właściciela.
+
 ## Historia przygotowań
 
 **Aktualizacja 2026-12-26. Fazy 2 · Business & Domain Discovery i 3 · Product Architecture domknięte na poziomie granic; aktywna faza 4 · Technical Architecture.** Właściciel potwierdził kierunek całej platformy i zgodę na zamknięcie dotychczasowego etapu. [Nadrzędna roadmapa](PROJECT-ROADMAP.md) pozostaje w mocy. Do rozstrzygnięcia pozostają decyzje techniczne, wersje, wdrożenia i kontrakty integracji; zakres pierwszej dostawy i rozpoczęcie developmentu nadal wymagają osobnych decyzji.
