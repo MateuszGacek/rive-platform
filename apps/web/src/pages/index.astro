@@ -1,46 +1,68 @@
 ---
 import Site from "../layouts/Site.astro";
 import Period from "../components/Period.astro";
+import SpaPrice from "../components/SpaPrice.astro";
 import { buttonClass } from "@rive/shared";
+import { localV1 } from "../local-v1";
 ---
-<Site title="Retreats & Forest Spa" description="Wybierz nocleg w otoczeniu lasu lub zaplanuj wizytę w Day SPA rivé.">
-  <section class="hero" aria-labelledby="welcome">
-    <picture>
-      <source media="(max-width: 640px)" srcset="/images/forest-phone.webp" width="1000" height="847" />
-      <img class="hero-photo" fetchpriority="high" src="/images/forest-wide.webp" width="2220" height="1020" alt="Oświetlony drewniany dom w lesie o zmierzchu" />
-    </picture>
-    <div class="hero-content">
-      <h1 id="welcome">Zatrzymaj się bliżej natury</h1>
-      <Period />
-    </div>
-  </section>
-  <section class="window" aria-label="Oferta wypoczynku">
-    <a id="published" class="pane stay" href="/noclegi/">
-      <img src="/images/room.webp" alt="" width="1120" height="790" />
+<Site title="Retreats & Forest Spa" tone="dusk" description="Wybierz nocleg w otoczeniu lasu lub zaplanuj wizytę w Day SPA rivé.">
+  <div class="approach">
+    <section class="hero" aria-labelledby="welcome">
+      <picture class="house">
+        <source media="(max-width: 640px)" srcset="/images/forest-phone.webp" width="960" height="1439" />
+        <img class="hero-photo" fetchpriority="high" src="/images/forest-wide.webp" width="2400" height="1600" alt="Oświetlony drewniany dom w lesie o zmierzchu, przed nim ognisko" />
+      </picture>
+      <div class="hero-content">
+        <h1 id="welcome">Zatrzymaj się bliżej natury</h1>
+        <Period />
+      </div>
+    </section>
+    <a id="published" class="inside" href="/noclegi/">
+      <img src="/images/room.webp" alt="" width="2000" height="1332" />
       <div>
         <h2>Noclegi</h2>
         <p>Studio dla dwóch osób albo apartament dla czterech. Wybierz daty, a pokażemy koszt całego pobytu.</p>
         <span class="go">Sprawdź noclegi</span>
       </div>
     </a>
-    <a class="pane spa" href="/day-spa/">
-      <img src="/images/spa.webp" alt="" width="1120" height="790" />
-      <div>
-        <h2>Day SPA</h2>
-        <p>Przyjedź bez noclegu. Wybierz dzień, a godzinę ustalisz telefonicznie z recepcją.</p>
-        <span class="go">Sprawdź dzień wizyty</span>
-      </div>
-    </a>
-  </section>
-  <section id="pakiety" class="pack">
-    <div class="hours" role="img" aria-label="Las we mgle widziany przez okno"><i></i><i></i><i></i><i></i></div>
-    <div class="copy">
-      <h2>Cztery godziny w Day SPA</h2>
-      <p>Stała cena za cztery godziny. Jeśli zostaniesz dłużej, zapłacisz za każdą dodatkową minutę.</p>
-      <a href="/day-spa/" class={buttonClass("secondary")}>Zaplanuj wizytę</a>
+  </div>
+
+  <section class="rooms" aria-labelledby="rooms-title">
+    <h2 id="rooms-title">Przyjeżdżacie we dwoje czy we czworo?</h2>
+    <div class="pair">
+      {[
+        ["studio", "Studio", "Dla dwóch osób", 2, "/images/studio.webp"],
+        ["apartament", "Apartament", "Dla czterech osób", 4, "/images/suite.webp"],
+      ].map(([pool, name, size, guests, photo]) => (
+        <a class="room" data-pool={pool} data-guests={guests} href={"/noclegi/?guests=" + guests}>
+          <img src={photo as string} alt="" width="1300" height="1625" loading="lazy" />
+          <div>
+            <h3>{name}</h3>
+            <p>{size}</p>
+            <p class="room-price" hidden></p>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
-  <section id="wydarzenia" class="section flow" aria-labelledby="event-title" hidden>
+
+  <section class="tub" aria-labelledby="spa-title">
+    <img src="/images/spa.webp" alt="Drewniana balia z wodą wśród drzew" width="1500" height="2112" loading="lazy" />
+    <div class="tub-text">
+      <div class="copy">
+        <h2 id="spa-title">Day SPA</h2>
+        <p>Przyjedź bez noclegu. Sprawdź dzień na stronie, a godzinę ustal telefonicznie z recepcją.</p>
+        <a href="/day-spa/" class={buttonClass("secondary", "lg")}>Sprawdź dzień wizyty</a>
+      </div>
+      <div class="copy" id="pakiety">
+        <h3>Ile zostajesz, tyle płacisz</h3>
+        <p>Zwykłe wejście rozliczamy co do minuty. Pakiet ma stałą cenę za cztery godziny, a za dłuższy pobyt dopłacasz.</p>
+        <SpaPrice />
+      </div>
+    </div>
+  </section>
+
+  <section id="wydarzenia" class="events" aria-labelledby="event-title" hidden>
     <h2 id="event-title">Nadchodzące wydarzenia</h2>
     <div id="program"></div>
     <template id="event-card">
@@ -57,10 +79,78 @@ import { buttonClass } from "@rive/shared";
       </article>
     </template>
   </section>
+
+  <div class="daybreak">
+    <section class="plans" aria-labelledby="plans-title">
+      <div class="copy">
+        <h2 id="plans-title">Plany czasem się zmieniają</h2>
+        <p>Przy rezerwacji wpłacasz {localV1.depositPercent}% ceny. Resztę rozliczysz na miejscu.</p>
+        <p>Termin zmienisz samodzielnie, jeśli do przyjazdu zostało co najmniej {localV1.changeDays} dni.</p>
+        <p>Do tego dnia możesz też anulować pobyt i odzyskać całą zaliczkę. Później zaliczka przepada.</p>
+        <a href="/zasady/#rezerwacje">Przeczytaj warunki rezerwacji</a>
+      </div>
+      <img src="/images/fire.webp" alt="Ognisko w lesie po zmroku" width="1200" height="1800" loading="lazy" />
+    </section>
+    <section class="dawn" aria-labelledby="dawn-title">
+      <img class="dawn-night" src="/images/night.webp" alt="" width="2200" height="1466" loading="lazy" />
+      <img class="dawn-sky" src="/images/dawn.webp" alt="" width="2400" height="1601" loading="lazy" />
+      <h2 id="dawn-title"><span>Dzień</span> <span>dobry</span></h2>
+      <img class="dawn-trees" src="/images/dawn-trees.webp" alt="" width="2400" height="1601" loading="lazy" />
+      <div class="dawn-action">
+        <p>Obudź się w lesie. Wybierz daty i sprawdź cenę całego pobytu.</p>
+        <a href="/noclegi/" class={buttonClass("primary", "lg")}>Wybierz daty</a>
+      </div>
+    </section>
+  </div>
 </Site>
 <script>
-  import { asMoney, byId, initPeriod } from "../scripts/forms";
-  void initPeriod();
+  import { api } from "@rive/shared";
+  import { asDate, asMoney, byId, initPeriod } from "../scripts/forms";
+
+  // Rooms show the real nightly price for the dates chosen in the form at the top.
+  async function roomPrices() {
+    const { form, from, to } = await initPeriod();
+    let revision = 0;
+    async function render() {
+      const current = ++revision;
+      if (!form.checkValidity()) return;
+      const period = { from: from.value, to: to.value };
+      await Promise.all([...document.querySelectorAll<HTMLAnchorElement>(".room")].map(async (room) => {
+        const guests = Number(room.dataset.guests);
+        const line = room.querySelector<HTMLElement>(".room-price")!;
+        room.href = "/noclegi/?" + new URLSearchParams({ ...period, guests: String(guests) });
+        try {
+          const { offers } = await api("availability", { ...period, guests });
+          if (current !== revision) return;
+          const offer = offers.find(({ pool }) => pool === room.dataset.pool);
+          line.textContent = !offer ? "" : offer.available
+            ? asMoney(offer.nightly) + " za noc od " + asDate(period.from)
+            : "Brak miejsc od " + asDate(period.from);
+          line.hidden = !line.textContent;
+        } catch {
+          if (current === revision) line.hidden = true;
+        }
+      }));
+    }
+    form.addEventListener("change", render);
+    await render();
+  }
+  void roomPrices();
+
+  // In the scroll scene both layers share one screen. Bring the focused one into view.
+  const approach = document.querySelector<HTMLElement>(".approach")!;
+  approach.addEventListener("focusin", (event) => {
+    const target = event.target as HTMLElement;
+    if (!target.matches(":focus-visible") || getComputedStyle(approach).display !== "grid") return;
+    const inside = Boolean(target.closest(".inside"));
+    const room = approach.offsetHeight - innerHeight;
+    if (inside ? scrollY < room * .8 : scrollY > room * .1) scrollTo({ top: inside ? room * .95 : 0, behavior: "instant" });
+  });
+  const daybreak = document.querySelector<HTMLElement>(".daybreak")!;
+  daybreak.querySelector(".dawn-action a")!.addEventListener("focus", (event) => {
+    if (!(event.target as HTMLElement).matches(":focus-visible") || getComputedStyle(daybreak).display !== "grid") return;
+    scrollTo({ top: daybreak.offsetTop + daybreak.offsetHeight - innerHeight, behavior: "instant" });
+  });
 
   function showEvents(events: unknown) {
     if (!Array.isArray(events)) return;

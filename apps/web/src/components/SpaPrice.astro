@@ -1,0 +1,38 @@
+---
+// Same arithmetic as the exit settlement in apps/api/src/core/spa.ts. Rates always come from the API.
+---
+<div class="spa-price" hidden>
+  <label for="spa-minutes">Jak długo chcesz zostać?</label>
+  <p class="spa-total"><strong id="spa-total"></strong> <span>za osobę</span></p>
+  <input id="spa-minutes" type="range" min="60" max="300" step="15" value="120" />
+  <p id="spa-detail" aria-live="polite"></p>
+</div>
+<script>
+  import { api } from "@rive/shared";
+  import { asMoney, byId, today } from "../scripts/forms";
+  const slider = byId<HTMLInputElement>("spa-minutes");
+  const length = (minutes: number) =>
+    Math.floor(minutes / 60) + " godz." + (minutes % 60 ? " " + (minutes % 60) + " min" : "");
+  async function start() {
+    const { minuteRate, packagePrice } = await api("spaAvailability", { day: await today() });
+    function render() {
+      const minutes = Number(slider.value);
+      const metered = minutes * minuteRate;
+      const extra = Math.max(0, minutes - 240) * minuteRate;
+      const bundle = packagePrice + extra;
+      const cheaper = bundle < metered;
+      byId("spa-total").textContent = asMoney(Math.min(metered, bundle));
+      byId("spa-detail").textContent = cheaper
+        ? length(minutes) + (extra ? ": pakiet i dopłata za czas ponad 4 godziny." : " w pakiecie czterogodzinnym.") +
+          " Wejście na minuty kosztowałoby " + asMoney(metered) + "."
+        : length(minutes) + ", po " + asMoney(minuteRate) + " za minutę. Pakiet na 4 godziny kosztuje " + asMoney(packagePrice) + ".";
+      slider.setAttribute("aria-valuetext", length(minutes) + ", " + byId("spa-total").textContent);
+      slider.style.setProperty("--filled", ((minutes - 60) / 240) * 100 + "%");
+    }
+    slider.addEventListener("input", render);
+    render();
+    slider.closest<HTMLElement>(".spa-price")!.hidden = false;
+  }
+  // Without current rates the calculator stays hidden. The text above it still explains the rules.
+  void start().catch(() => undefined);
+</script>

@@ -6,18 +6,21 @@ import GuestEmail from "../components/GuestEmail.astro";
 import { buttonClass } from "@rive/shared";
 import { localV1 } from "../local-v1";
 ---
-<Site title="Noclegi" description="Wybierz daty, liczbę osób oraz rodzaj noclegu i sprawdź pełny koszt pobytu w rivé.">
-  <div class="section flow">
+<Site title="Noclegi" tone="wood" description="Wybierz daty, liczbę osób oraz rodzaj noclegu i sprawdź pełny koszt pobytu w rivé.">
+  <div class="top">
+    <img src="/images/room.webp" alt="" width="2000" height="1332" fetchpriority="high" />
     <h1>Twój pobyt w lesie</h1>
     <Period />
+  </div>
+  <div class="section flow">
     <noscript>Włącz JavaScript, aby sprawdzić terminy, lub skontaktuj się z recepcją.</noscript>
     <div id="results" class="results" tabindex="-1">
       <h2 id="period-label">Wybierz termin</h2>
       <p id="search-status" class="rv-alert" role="status">Sprawdzamy dostępność…</p>
       <div id="list"></div>
       <template id="row">
-        <article class="offer sheet">
-          <img width="1120" height="790" alt="" />
+        <article class="offer">
+          <img width="1300" height="1625" alt="" />
           <div>
             <h3></h3>
             <p class="capacity"></p>
@@ -25,7 +28,7 @@ import { localV1 } from "../local-v1";
             <p class="quote"></p>
           </div>
           <div class="actions">
-            <button type="button" class={buttonClass()}>Wybierz</button>
+            <button type="button" class={buttonClass("primary", "lg")}>Wybierz</button>
           </div>
         </article>
       </template>
@@ -79,7 +82,7 @@ import { localV1 } from "../local-v1";
         </div>
       </form>
     </section>
-    <div class="copy">
+    <div class="copy ask">
       <p>Numer pokoju otrzymasz w recepcji przy zameldowaniu. Wolisz porozmawiać o pobycie?</p>
       <Reception />
     </div>

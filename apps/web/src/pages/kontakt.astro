@@ -4,11 +4,15 @@ import Reception from "../components/Reception.astro";
 import GuestEmail from "../components/GuestEmail.astro";
 import { buttonClass } from "@rive/shared";
 ---
-<Site title="Kontakt" description="Zapytaj recepcję rivé o pobyt, wizytę w Day SPA lub rezerwację masażu.">
+<Site title="Kontakt" tone="mist" description="Zapytaj recepcję rivé o pobyt, wizytę w Day SPA lub rezerwację masażu.">
+  <div class="top">
+    <img src="/images/dawn.webp" alt="" width="2400" height="1601" fetchpriority="high" />
+    <h1>Recepcja rivé</h1>
+    <img class="front" src="/images/dawn-trees.webp" alt="" width="2400" height="1601" />
+  </div>
   <div class="section flow">
     <div class="split">
-      <div class="copy">
-        <h1>Recepcja rivé</h1>
+      <div class="copy ask">
         <p>Masz pytanie o pobyt? Potrzebujesz pomocy z rezerwacją? W sprawie Day SPA i masaży wybierz kontakt telefoniczny.</p>
         <p>recepcja@example.test</p>
         <Reception />
@@ -25,7 +29,7 @@ import { buttonClass } from "@rive/shared";
       </form>
     </div>
     <section class="split" id="newsletter">
-      <img src="/images/pines.webp" alt="" width="720" height="440" loading="lazy" />
+      <img src="/images/fire.webp" alt="" width="1200" height="1800" loading="lazy" />
       <form class="sheet" id="subscribe" method="post">
         <h2>Newsletter</h2>
         <p>Zapis testowy jest dobrowolny. Po zapisie otrzymasz tu link do wycofania zgody. Wysyłka wiadomości jest wyłączona.</p>

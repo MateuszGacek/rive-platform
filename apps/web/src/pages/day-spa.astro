@@ -1,28 +1,33 @@
 ---
 import Site from "../layouts/Site.astro";
 import Reception from "../components/Reception.astro";
+import SpaPrice from "../components/SpaPrice.astro";
 import { buttonClass } from "@rive/shared";
 ---
-<Site title="Day SPA" description="Wybierz dzień wizyty w Day SPA rivé i sprawdź, czy są wolne terminy. Ustal godzinę z recepcją.">
+<Site title="Day SPA" tone="water" description="Wybierz dzień wizyty w Day SPA rivé i sprawdź, czy są wolne terminy. Ustal godzinę z recepcją.">
   <div class="day">
-    <img class="view" src="/images/spa.webp" alt="Drewniana balia wśród drzew" width="1120" height="790"/>
-    <article class="flow">
-      <div class="copy">
+    <img class="view" src="/images/spa.webp" alt="Drewniana balia z wodą wśród drzew" width="1500" height="2112" fetchpriority="high" />
+    <div class="day-text">
+      <article>
         <h1>Day SPA</h1>
-        <p>Przyjedź bez noclegu. Wybierz dzień, a następnie zadzwoń do recepcji. Podczas rozmowy ustalisz godzinę, długość wizyty i liczbę osób.</p>
-      </div>
-      <form class="period one" id="spa">
-        <div class="period-field"><label for="day">Dzień wizyty</label><span class="rv-date"><input type="date" name="day" id="day" class="rv-input" required /><span aria-hidden="true" class="selected-day"></span><button type="button" class="rv-date-trigger" aria-haspopup="dialog" aria-label="Kalendarz · Dzień wizyty"></button></span></div>
-        <button type="submit" class={buttonClass("primary","lg")}>Sprawdź dostępność</button>
-        <p class="rv-alert" id="result" role="status" aria-atomic="true" hidden></p>
-      </form>
-      <Reception />
-    </article>
-    <div class="copy">
+        <p class="lead">Przyjedź bez noclegu. Wybierz dzień, a potem zadzwoń do recepcji i ustal godzinę, długość wizyty i liczbę osób.</p>
+        <form class="period one" id="spa">
+          <div class="period-field"><label for="day">Dzień wizyty</label><span class="rv-date"><input type="date" name="day" id="day" class="rv-input" required /><span aria-hidden="true" class="selected-day"></span><button type="button" class="rv-date-trigger" aria-haspopup="dialog" aria-label="Kalendarz · Dzień wizyty"></button></span></div>
+          <button type="submit" class={buttonClass("primary","lg")}>Sprawdź dostępność</button>
+          <p class="rv-alert" id="result" role="status" aria-atomic="true" hidden></p>
+        </form>
+        <Reception />
+      </article>
+      <section class="copy">
         <h2>Ile zostajesz, tyle płacisz</h2>
         <p>Zaplanuj wizytę na godzinę, dwie lub cztery. Za zwykłe wejście zapłacisz według rzeczywistego czasu pobytu.</p>
-        <p>Możesz też wybrać pakiet czterogodzinny w stałej cenie. Wcześniejsze wyjście nie obniża ceny pakietu. Za każdą dodatkową minutę obowiązuje dopłata.</p>
+        <p>Możesz też wybrać pakiet czterogodzinny w stałej cenie. Wcześniejsze wyjście nie obniża ceny pakietu, a za każdą dodatkową minutę dopłacasz.</p>
+        <SpaPrice />
+      </section>
+      <section class="copy">
+        <h2>Masaż</h2>
         <p>Na masaż umówisz się telefonicznie w recepcji.</p>
+      </section>
     </div>
   </div>
 </Site>

@@ -8,7 +8,7 @@
 
 **Pierwsza iteracja po ocenie właściciela · 2026-12-26.** Mateusz zlecił dopracowanie interfejsu na Sol i publikację sprawdzonego projektu na main. [Siedem uwag i dowody](design/owner-review.md) obejmują nawigację, fokus, wybór opcji i dat oraz przewijanie. Wersja lokalna zachowuje bazę i sesje. Punkt wznowienia to ocena interakcji przez właściciela na stronie i w panelu. [Wyniki testów](product/local-release-report.md).
 
-**Warstwa wizualna WWW · Confirmed, 2026-12-26.** Właściciel wybrał kierunek [A · Światło w lesie](design/visual-directions.md) i zlecił dodanie go do projektu razem z ruchem. Wdrożono lokalnie nowy wygląd wszystkich stron gościa i obrót K3 między stroną główną, Noclegami, Kontaktem i Day SPA. Panel, API i reguły rezerwacji bez zmian. Do odbioru przez właściciela: wygląd, nowe teksty i tempo obrotu. Zmiany są zapisane lokalnie, bez publikacji. [Plan](design/visual-plan.md) · [Brief](design/visual-brief.md)
+**Warstwa wizualna WWW · Confirmed, 2026-12-26.** Właściciel wybrał kierunek [A · Światło w lesie](design/visual-directions.md) i zlecił dodanie go do projektu razem z ruchem. Wdrożono lokalnie nowy wygląd wszystkich stron gościa i obrót K3 między stroną główną, Noclegami, Kontaktem i Day SPA. Panel, API i reguły rezerwacji bez zmian. Do odbioru przez właściciela: wygląd, nowe teksty i tempo obrotu. Tego samego dnia właściciel zlecił przebudowę wyglądu całej strony gościa: [etap 4 · od zmierzchu do rana](design/visual-directions.md#etap-4--od-zmierzchu-do-rana). Przebudowa jest lokalna i czeka na odbiór. [Plan](design/visual-plan.md) · [Brief](design/visual-brief.md)
 
 ## Historia przygotowań
 

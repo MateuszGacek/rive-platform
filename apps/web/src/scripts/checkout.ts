@@ -47,7 +47,7 @@ async function bookStay() {
       message(status, available.length ? "" : "Brak wolnych noclegów. Zmień daty lub liczbę gości.", "warning");
       for (const offer of available) {
         const card = byId<HTMLTemplateElement>("row").content.cloneNode(true) as DocumentFragment;
-        card.querySelector("img")!.src = offer.pool === "studio" ? "/images/room.webp" : "/images/suite.webp";
+        card.querySelector("img")!.src = offer.pool === "studio" ? "/images/studio.webp" : "/images/suite.webp";
         card.querySelector("h3")!.textContent = offer.name;
         card.querySelector(".capacity")!.textContent = "Maksymalnie " + offer.capacity + " os.";
         card.querySelector(".price strong")!.textContent = asMoney(offer.total);

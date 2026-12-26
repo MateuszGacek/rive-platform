@@ -12,8 +12,11 @@ import { Menu } from "@lucide/astro";
 interface Props {
   title: string;
   description: string;
+  /** Light of the room: every main page is another wall of the cube. */
+  tone?: "dusk" | "wood" | "water" | "mist" | "paper";
 }
-const { title, description } = Astro.props;
+const { title, description, tone = "paper" } = Astro.props;
+const ground = { dusk: "#0c110e", wood: "#1f1610", water: "#1a2119", mist: "#c2d8d3", paper: "#d5e0dc" }[tone];
 const links = [
   ["/noclegi/", "Noclegi"],
   ["/day-spa/", "Day SPA"],
@@ -29,12 +32,12 @@ const links = [
     <meta name="description" content={description} />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#264033" />
+    <meta name="theme-color" content={ground} />
     <title>{title} · rivé</title>
     {[brygada, brygadaPl, hanken].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <script is:inline src="/turn.js"></script>
   </head>
-  <body class="guest">
+  <body class={"guest " + tone}>
     <a class="skip" href="#tresc">Przejdź do treści</a>
     <header class="mast">
       <a href="/" class="signature" aria-label="rivé Retreats & Forest Spa — strona główna">
@@ -50,17 +53,19 @@ const links = [
     </header>
     <main id="tresc" tabindex="-1"><slot /></main>
     <footer class="end">
-      <div>
-        <a href="/" class="rv-brand" aria-label="rivé — strona główna">rivé</a>
-        <p>Wersja lokalna · zdjęcia i dane poglądowe</p>
-      </div>
+      <a href="/" class="rv-brand" aria-label="rivé — strona główna">rivé</a>
       <nav aria-label="Informacje dla gości">
+        <a href="/noclegi/">Noclegi</a>
+        <a href="/day-spa/">Day SPA</a>
         <a href="/kontakt/">Recepcja i kontakt</a>
         <a href="/kontakt/#newsletter">Newsletter</a>
+      </nav>
+      <nav aria-label="Zasady">
         <a href="/zasady/#rezerwacje">Warunki rezerwacji</a>
         <a href="/zasady/#prywatnosc">Prywatność i cookies</a>
         <a href="/zasady/#pomoc">Reklamacje i pomoc</a>
       </nav>
+      <p>Wersja lokalna. Zdjęcia i dane są poglądowe.</p>
     </footer>
     <script>
       import { installCalendar } from "@rive/shared/calendar";

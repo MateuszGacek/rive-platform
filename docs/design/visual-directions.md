@@ -82,3 +82,20 @@ Podgląd z nagraniami: http://127.0.0.1:4330/m/ (ten sam lokalny serwer).
 **Sprawdzone w Chrome:** 43 testy, w tym rezerwacja, wpłata, zmiana i anulowanie, awaria API i odtworzenie bazy. Axe bez błędów na wszystkich stronach przy 390 i 1440 px, a na głównych także przy 320, 768 i 1024 px. Bez poziomego przewijania.
 
 **Niesprawdzone:** Safari, fizyczny telefon, wolne łącze i odbiór przez gości. Podgląd korzysta ze zdjęć poglądowych.
+
+## Etap 4 · od zmierzchu do rana
+
+**Confirmed, 2026-12-26:** po obejrzeniu wersji z etapu 3 właściciel uznał kostkę za udaną, a wygląd stron za słaby, i zlecił przebudowę całej strony gościa oraz pokazanie jej lokalnie. Zgodził się też na pobranie ośmiu zdjęć z Unsplash. Ten etap zastępuje układ i kolory z etapu 3. Kostka zostaje bez zmian.
+
+**Pomysł:** jeden pobyt na jednym przewinięciu. Zmierzch przed domem, wejście przez okno do pokoju, wybór pokoju, Day SPA, noc przy ognisku i napis „Dzień dobry” wschodzący zza drzew.
+
+- **Światło ścian:** strona główna ma zmierzch, Noclegi drewno, Kontakt mgłę, Day SPA wodę. Ustawia je `tone` w [Site.astro](../../apps/web/src/layouts/Site.astro).
+- **Sceny przewijania:** sam CSS w [site.css](../../apps/web/src/styles/site.css). Bez obsługi w przeglądarce, przy ograniczonym ruchu i na ekranie niższym niż 620 px strona jest zwykłą kolumną z tą samą treścią.
+- **Prawdziwe dane:** pokoje pokazują cenę za noc dla dat z formularza. [Kalkulator Day SPA](../../apps/web/src/components/SpaPrice.astro) liczy tak jak rozliczenie wyjścia i pobiera stawki z API. Gdy API nie odpowiada, ceny znikają, a treść zostaje.
+- **Pułapka:** minifikator CSS skleja `animation-timeline` ze skrótem `animation` w zapis, którego przeglądarka nie czyta. Oś czasu jest w osobnej regule, a [test](../../tests/web-home.spec.ts) sprawdza działanie scen.
+
+**Do odbioru · Proposed:** nowe teksty, w tym „Przyjeżdżacie we dwoje czy we czworo?” i „Plany czasem się zmieniają”, oraz podział zdjęć na Studio i Apartament.
+
+**Sprawdzone w Chrome:** 47 testów. Axe bez błędów przy 320, 390, 768, 1024 i 1440 px. Kontrast tekstu zmierzony na zdjęciach w kluczowych miejscach stron. Litery częściowo zasłonięte przez drzewa w „Dzień dobry” i „Recepcja rivé” są zamierzone.
+
+**Niesprawdzone:** Safari, Firefox, fizyczny telefon, wolne łącze i odbiór przez gości.
