@@ -38,3 +38,20 @@ Pojęcia do rozmów, demonstracji i testów. Reguły otwarte rozstrzygamy w [rej
 | Gałąź działalności, składowa pakietu, okres i koszt | Finanse przypisują wykonanie oraz uzasadniony koszt do gałęzi według uzgodnionej podstawy. Raport przechodzi od danych źródłowych do sumy okresu z możliwością wyjaśnienia korekty. | Podział ceny pakietu musi dawać jego pełną wartość dokładnie raz. Sprzedaż vouchera i jego realizacja nie mogą podwoić wartości wykonanej usługi. |
 
 [Reguły właściciela i przypadki recepcji](reception-discovery.md) · [Powiązania procesów](../research/platform-workflows.md) · [Rozstrzygnięcia i luki](open-questions.md)
+
+## Rewalidacja modelu danych · 2026-12-26
+
+**Proposed — podział odpowiedzialności w przyjętym rdzeniu Rivé, nie fizyczny schemat bazy.** Rozwijamy model powyżej, bez zmieniania zaakceptowanych reguł. Wspólna baza PostgreSQL nie oznacza dowolnego zapisu obcych rekordów: domena właścicielska egzekwuje niezmienniki, interfejsy i integracje wywołują jej operacje. Identyfikatory kanałów zewnętrznych nie są kluczami wewnętrznymi.
+
+| Domena | Właściciel zapisu i zależności | Minimalna kontrola |
+| --- | --- | --- |
+| CMS / publiczne WWW | Treść, publikacja, zdjęcia oraz wersje opisu. Odczytuje publiczny katalog i publiczną dostępność; nie potwierdza rezerwacji. | Wycofanie opisu nie zmienia wcześniej zatwierdzonej oferty. Awaria API nie usuwa publicznego kontaktu. |
+| Katalog i ceny | Oferta, wariant, taryfa, warunki, okres obowiązywania. Rezerwacja utrwala zaakceptowane warunki. | Zmiana taryfy nie przelicza historii; wycena w trakcie ważnej blokady zachowuje cenę D-03. |
+| Dostępność i rezerwacje | Typ/jednostka, pula, blokada, przydział i zewnętrzny identyfikator kanału. Recepcja i WWW używają tych samych usług. | Dwie równoczesne próby ostatniej jednostki, ponowienie importu OTA, świadomy wyjątek Day SPA; nie nakładać rzeczywistych przydziałów. |
+| Goście i operacje | Kartoteka, role osoby w rezerwacji, pobyt/wizyta, obecność, stan sprzątania i powiązane usługi. Gość ma odwoływalny dostęp do pojedynczej rezerwacji, nie pełnej kartoteki. | Rezerwacja telefoniczna przechodzi w wejście bez podwójnego liczenia gościa; różni płatnicy i uczestnicy nie są automatycznie scalaną osobą. |
+| Sprzedaż usług i POS / folio | Zamówienie lub wykonanie świadczenia tworzy pozycję rachunku przez domenę folio; alokacja i korekta mają własne powiązania. | Podwójne wykonanie polecenia nie dopisuje pozycji drugi raz. Suma alokacji = wartość pozycji; korekta zachowuje oryginał. |
+| Płatności i dokumenty | Wpłata/zwrot, metoda, kwota/waluta, wynik i referencja systemu zewnętrznego; dokument i rozrachunek osobno, bez danych kart. | Powtórzone powiadomienie nie zmienia salda ponownie; zlecony zwrot nie jest jeszcze potwierdzony. Nie ustalać zasad fiskalnych bez decyzji. |
+| Personel, raporty i controlling | Plan obsady, ewidencja czasu, koszt, gałąź i okres. Raport odczytuje zdarzenia oraz podstawę alokacji, nie zmienia rachunków. | Dwa okresy: sprzedaż/usługa i wpływ, odrębne wyniki; podział pakietu dokładnie raz. |
+| Tożsamość / audyt / marketing | Pracownicy i przyszli agenci mają odrębne tożsamości i zakres operacji. Zgody marketingowe oraz ich cofnięcie niezależnie od komunikatów transakcyjnych. | Bezpośrednie wywołanie API przez niewłaściwą rolę odrzucone; link innej rezerwacji nie ujawnia danych; wypisany odbiorca nie trafia do kolejki newslettera. |
+
+**Próby modelu przed produkcją (syntetyczne):** współbieżny przydział, wygaśnięcie blokady i spóźniona wpłata wg D-08, ponowiony komunikat o wpłacie, korekta po zamknięciu rachunku, zmiana właściciela kontaktu bez zmiany historii płatnika, awaria pomiędzy zapisem operacji i kolejki, restart workera i odtworzenie bazy. Szczegóły pozostałych reguł są w [rejestrze D-01–D-13](open-questions.md) i [przebiegach](../research/platform-workflows.md); nie wprowadzać hipotetycznych reguł do schematu. Kwoty, okresy, waluta i audyt mają jawne znaczenie; rzeczywiste dane gości nie trafiają do publicznego repo ani testów.

@@ -1,0 +1,31 @@
+{
+  "name": "rive",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "candidate": "node scripts/candidate.mjs",
+    "start": "node scripts/start.mjs",
+    "build": "pnpm -r run build && node scripts/notices.mjs",
+    "typecheck": "pnpm -r run typecheck && tsc -p tests/tsconfig.json",
+    "lint": "eslint apps packages scripts tests",
+    "konto": "node --import tsx apps/api/src/code.ts --local-account",
+    "code": "pnpm --filter @rive/api code",
+    "test": "node scripts/test.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "@types/node": "24.12.0",
+    "eslint": "10.17.0",
+    "typescript-eslint": "8.77.0",
+    "prettier": "3.10.3"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  }
+}

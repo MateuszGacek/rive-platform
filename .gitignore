@@ -8,3 +8,11 @@
 !.env.example
 *.pem
 *.key
+node_modules/
+dist/
+.astro/
+.local/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log

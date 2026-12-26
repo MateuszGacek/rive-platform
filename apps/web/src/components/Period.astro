@@ -1,0 +1,25 @@
+---
+import { CalendarDays, UsersRound, ArrowRight } from "@lucide/astro";
+import { buttonClass } from "@rive/shared";
+---
+<form class="period" id="termin" action="/noclegi/" method="get" aria-label="Znajdź nocleg">
+  {[["from","Przyjazd"],["to","Wyjazd"]].map(([name,label]) => (
+    <label class="period-field">
+      <CalendarDays class="period-icon" aria-hidden="true" />
+      <span>{label}</span>
+      <span class="rv-date">
+        <input type="date" name={name} aria-label={label} required class="rv-input" />
+        <span aria-hidden="true" class="selected-day"></span>
+        <button type="button" aria-haspopup="dialog" class="rv-date-trigger" aria-label={"Kalendarz · " + label}></button>
+      </span>
+    </label>
+  ))}
+  <label class="period-field">
+    <UsersRound class="period-icon" aria-hidden="true" />
+    <span>Goście</span>
+    <select name="guests" aria-label="Goście" class="rv-input">
+      {[1,2,3,4].map(count=><option value={count} selected={count === 2}>{count === 1 ? "1 osoba" : count + " osoby"}</option>)}
+    </select>
+  </label>
+  <button type="submit" class={buttonClass("primary","lg")}>Sprawdź dostępność <ArrowRight size={19} aria-hidden="true"/></button>
+</form>

@@ -1,0 +1,32 @@
+{
+  "name": "@rive/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit false --outDir dist --rootDir src",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/main.ts",
+    "worker": "tsx src/worker.ts",
+    "migrate": "tsx src/migrate.ts",
+    "seed": "tsx src/seed.ts",
+    "code": "tsx src/code.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.7.6",
+    "@nestjs/core": "12.7.6",
+    "@nestjs/platform-express": "12.7.6",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "pg": "8.23.1",
+    "@types/pg": "8.23.1",
+    "express": "5.3.0",
+    "@types/express": "5.0.6",
+    "better-auth": "1.7.32",
+    "drizzle-orm": "0.45.4",
+    "pg-boss": "12.43.0",
+    "zod": "4.6.7",
+    "otpauth": "9.6.0",
+    "helmet": "9.0.0",
+    "@rive/shared": "workspace:*"
+  }
+}

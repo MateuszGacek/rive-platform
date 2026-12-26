@@ -10,11 +10,12 @@
 
 | ID | Możliwość | Status biznesowy | Priorytet wdrożenia | Uwaga |
 | --- | --- | --- | --- | --- |
-| WEB-01 | Edycja treści i stron oferty (bez WordPressa) | Potwierdzone | Nieustalony | Osoba z uprawnieniem może samodzielnie edytować, sprawdzić podgląd i publikować. Wybór CMS później. [D-03](open-questions.md#d-03) |
+| WEB-01 | Edycja treści i stron oferty (bez WordPressa) | Potwierdzone | Nieustalony | Osoba z uprawnieniem może samodzielnie edytować, sprawdzić podgląd i publikować. **Confirmed 2026-12-26:** CMS w panelu Rivé; ceny i dostępność pozostają operacyjne. [D-03](open-questions.md#d-03) |
 | WEB-02 | Prezentacja noclegów i szczegółów oferty | Potwierdzone | Nieustalony | Zakres zdjęć, udogodnień, opisów do ustalenia |
 | WEB-03 | Kontakt przez formularz | Potwierdzone | Nieustalony | Wiadomość trafia na wspólną skrzynkę recepcji. Recepcja odpowiada ze skrzynki. Ochrona przed spamem i zgody do ustalenia. [D-03](open-questions.md#d-03) |
 | WEB-04 | Okresowe publikowanie wydarzeń | Potwierdzone | Nieustalony | Treść i publikacja na stronie oraz przejście do zakupu biletu. Sprzedaż i pojemność opisuje EVT-04. |
 | WEB-05 | Przejście ze strony do rezerwacji | Potwierdzone | Nieustalony | Wspólna dostępność z rezerwacjami pracowników |
+| WEB-06 | SEO, płatne kampanie Google i pomiar konwersji | Potwierdzone | Nieustalony | Rola Marketing, integracje Search Console/Ads/analityki jako kierunek; zakres danych, dostawców i koszt do ustalenia. |
 
 ## 02 Katalog, produkty i cenniki
 
@@ -23,7 +24,7 @@
 | ID     | Możliwość                                 | Status biznesowy | Priorytet wdrożenia | Uwaga                                                                                                                                                                            |
 | ------ | ----------------------------------------- | ---------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CAT-01 | Model katalogu i warianty taryf           | Potwierdzone     | Nieustalony         | Sam nocleg rozliczany za jednostkę za noc. Cena dostępu w pakiecie zależy od liczby osób. Szczegóły taryf, m.in. sezon, termin, czas i kanał, oraz kolejność reguł do ustalenia. |
-| CAT-02 | Utrwalenie warunków zaakceptowanej oferty | Do decyzji       | Nieustalony         | W D-03 porównaj zmianę taryfy przed potwierdzeniem i po nim, w tym wpływ na wycenę i korekty.                                                                                    |
+| CAT-02 | Utrwalenie warunków zaakceptowanej oferty | Do decyzji       | Nieustalony         | Cena noclegu z formularza obowiązuje do końca blokady. Otwarte pozostają pozostałe reguły taryf i korekt. [D-03](open-questions.md#d-03)                                                                                    |
 
 ## 03 Rezerwacje i dostępność
 
@@ -46,7 +47,7 @@
 | --- | --- | --- | --- | --- |
 | EVT-01 | Publikowanie wydarzeń na stronie | Potwierdzone | Nieustalony | Historyczny ID publikacji. Bieżący zakres opisuje WEB-04. |
 | EVT-02 | Dostępność i rezerwacje usług SPA | Potwierdzone | Nieustalony | Recepcja uzgadnia termin masażu bezpośrednio z masażystą i zapisuje go w panelu. Reguły dostępności innych zabiegów do ustalenia. [Ustalenia](../discovery.md#oferta-i-dalszy-rozwój--2026-11-20) |
-| EVT-03 | Pakiety noclegu i usług | Potwierdzone | Nieustalony | Sam nocleg jest bez dostępu. [Pakiet](reception-discovery.md#pakiety-noclegowe-z-dostępem-do-ośrodka) może obejmować cały pobyt albo jedno wejście z limitem czasu. Gwarancja dostępności składowych, koszyk i anulowanie do ustalenia. |
+| EVT-03 | Pakiety noclegu i usług | Potwierdzone | Nieustalony | Sam nocleg jest bez dostępu. [Pakiet](reception-discovery.md#pakiety-noclegowe-z-dostępem-do-ośrodka) może obejmować cały pobyt albo jedno wejście z limitem czasu. Retreat gwarantuje komplet terminów przy zakupie. Zmiana po zakupie, koszyk i anulowanie pozostają otwarte. [D-04](open-questions.md#d-04) |
 | EVT-04 | Vouchery, wydarzenia i rezerwacje grupowe | Potwierdzone | Nieustalony | Vouchery kwotowe i usługowe sprzedajemy na stronie oraz w recepcji z tej samej oferty. Voucher kwotowy można wykorzystać w częściach. Bilety kupuje się na stronie. Wydarzenie ma własny limit biletów, a obsługa może ograniczyć pulę Day SPA lub zarezerwować ośrodek na wyłączność. |
 | EVT-05 | Wejścia czasowe i naliczanie opłaty | Potwierdzone | Nieustalony | Recepcja potwierdza wejście i wyjście każdej osoby. Na start naliczanie minutowe. W pierwszym pakiecie 4 h dopłata po przekroczeniu czasu jest minutowa. Dokument korekty i potwierdzenie wykonanego zwrotu do uzgodnienia. |
 | EVT-06 | Rezerwacje wejść i wspólna pojemność | Potwierdzone | Nieustalony | Na start strona pokazuje wolne terminy, a rezerwację przyjmuje recepcja telefonicznie. Jedna pula dla całego ośrodka i osobny stan faktycznej obecności. Próg operacyjny to 40 osób. Recepcja może przyjąć dodatkowe osoby według faktycznego obłożenia, bez osobnego stałego sufitu w panelu. [Blokada przy spóźnieniu](reception-discovery.md#spóźnienie-na-zarezerwowane-wejście) ustalona. Zapas na przedłużenia do decyzji. Odrębne strefy to opcja na przyszłość. |
@@ -66,6 +67,8 @@ Tematy do warsztatu D-04:
 | --- | --- | --- | --- | --- |
 | CRM-01 | Powiązania profili gościa między narzędziami | Hipoteza | Nieustalony | Sprawdzić identyfikatory dostawców i ręczne rozstrzyganie duplikatów. Wspólny identyfikator jest opcją. |
 | CRM-02 | Komunikaty do gości | Do decyzji | Nieustalony | Ustal zdarzenie, odbiorcę i treść potwierdzeń, przypomnień i innych wiadomości. Kanał i dowód dostawy opisuje INT-05. |
+| CRM-03 | Kartoteka operacyjna gości w Rivé | Potwierdzone | Nieustalony | Historia pobytów, wizyt, rezerwacji i rozliczeń; odrębne role i zakres dostępu, bez osobnego CRM na start. |
+| CRM-04 | Newsletter i docelowa automatyzacja marketingowa | Potwierdzone | Później | Segmentacja, zgody, wypisanie, wyniki; agenci cyklicznie przygotowują posty/newslettery, z kontrolą publikacji i historią działań. |
 
 ## 06 Recepcja i rachunki gości
 
@@ -75,7 +78,7 @@ Tematy do warsztatu D-04:
 | --- | --- | --- | --- | --- |
 | OPS-01 | Otwarcie rachunku klienta przy rezerwacji lub przy wejściu | Potwierdzone | Nieustalony | Rachunek grupy domyślnie przypisany do rezerwującego. Dwa pobyty klienta mogą mieć równoległe otwarte rachunki. |
 | OPS-02 | Dopisywanie zakupów do otwartego rachunku | Potwierdzone | Nieustalony | Gastronomia, usługi i pozostałe pozycje |
-| OPS-03 | Podgląd i korekta pozycji rachunku | Do decyzji | Nieustalony | Uprawnienia, anulowanie pozycji, ślad audytowy |
+| OPS-03 | Podgląd i korekta pozycji rachunku | Do decyzji | Nieustalony | Uprawniona recepcja zapisuje powiązaną korektę POS po zamknięciu, z uzasadnieniem i zachowaniem oryginału. Pozostały obieg dokumentów i zakres ról. [D-02](open-questions.md#d-02) |
 | OPS-04 | Zamknięcie rachunku i odnotowanie rozliczenia | Potwierdzone | Nieustalony | Integracja z urządzeniami nie jest przesądzona |
 | OPS-05 | Wspólny rachunek przez rezerwację i pobyt | Potwierdzone | Nieustalony | Obejmuje nocleg, zakupy SPA i gastronomiczne, zaliczki oraz końcowe rozliczenie. Recepcja może wybrać jeden wspólny rachunek dla dwóch pobytów klienta. [Zasady](reception-discovery.md#punkt-wyjścia) |
 | OPS-06 | Obsługa rachunku niezależnie od noclegu | Potwierdzone | Nieustalony | Wizyta dzienna może być rozliczona indywidualnie lub na wspólnym rachunku. Zakończenie wizyty kończy naliczanie czasu danej osoby. |
@@ -134,12 +137,12 @@ Tematy do warsztatu D-04:
 
 | ID | Możliwość | Status biznesowy | Priorytet wdrożenia | Uwaga |
 | --- | --- | --- | --- | --- |
-| FIN-01 | Sprzedaż według kategorii | Potwierdzone | Nieustalony | Noclegi, gastronomia, usługi itd. |
-| FIN-02 | Obrót, przychód i udziały procentowe | Potwierdzone | Nieustalony | Definicje brutto/netto, memoriałowo/kasowo do uzgodnienia |
-| FIN-03 | Raporty dostępne dla kierownictwa | Potwierdzone | Nieustalony | Osobne uprawnienia od operacyjnego rachunku gościa |
-| FIN-04 | Koszty, marże i zyski | Potwierdzone | Nieustalony | Źródła kosztów, sposób ich przypisania i definicje do ustalenia. Eksport jako osobna decyzja. |
+| FIN-01 | Sprzedaż według kategorii | Potwierdzone | Nieustalony | Przekroje według gałęzi i pakietów. Podział ceny i jego podstawa utrwalone przy zakupie. |
+| FIN-02 | Obrót, przychód i udziały procentowe | Potwierdzone | Nieustalony | Miesięczne wyniki według wykonania i okresu kosztu. Korekty w miesiącu uznania. Podstawa brutto/netto do uzgodnienia. |
+| FIN-03 | Raporty dostępne dla kierownictwa | Potwierdzone | Nieustalony | Osobne uprawnienia od rachunku gościa. Ograniczony wgląd w wynagrodzenia i dane źródłowe. |
+| FIN-04 | Koszty, marże i zyski | Potwierdzone | Nieustalony | Wersjonowana alokacja kosztów wspólnych i wynik przed oraz po podziale. Raport wskazuje podstawę i braki. Konkretne źródła i klucze do uzgodnienia. |
 | FIN-05 | Raportowanie i uzgodnienie wpłat, zaliczek i sald | Potwierdzone | Nieustalony | Raport wpłat według metod dostępny na żądanie do porównania z gotówką i raportem terminala. [D-09](open-questions.md#d-09) |
-| FIN-06 | Porównanie okresów, budżet i prognozy | Potwierdzone | Nieustalony | Kierunek raportowania. Najpierw słownik danych i uzgodnienie podstawowych raportów. |
+| FIN-06 | Porównanie okresów, budżet i prognozy | Potwierdzone | Nieustalony | Budżet i wykonanie, prognozy, próg rentowności, wykorzystanie zasobów i pracowników, KPI gałęzi i odchylenia. Definicje i kolejność dostawy do uzgodnienia. |
 
 ## 12 Użytkownicy, role i dostęp
 
@@ -148,7 +151,7 @@ Tematy do warsztatu D-04:
 | ID | Możliwość | Status biznesowy | Priorytet wdrożenia | Uwaga |
 | --- | --- | --- | --- | --- |
 | IAM-01 | Logowanie uprawnionych pracowników | Potwierdzone | Nieustalony | Metoda uwierzytelniania nieustalona |
-| IAM-02 | Role pracownika / supervisor / administrator | Potwierdzone | Nieustalony | Dokładna macierz uprawnień do zdefiniowania |
+| IAM-02 | Role pracownika / supervisor / administrator | Potwierdzone | Nieustalony | Dodać rolę Marketing i tożsamości przyszłych agentów z minimalnym dostępem; dokładna macierz do zdefiniowania |
 | IAM-03 | Ograniczenia wglądu do finansów | Potwierdzone | Nieustalony | Pracownik nie widzi wrażliwych danych finansowych |
 | IAM-04 | Uprawnienia do operacji i korekt rachunków | Do decyzji | Nieustalony | Kto może anulować, edytować lub zamknąć rachunek |
 | IAM-05 | Dziennik ważnych operacji | Do decyzji | Nieustalony | Przed produkcją pokaż ślad istotnych korekt, wpłat i zmian dostępu w wybranym rozwiązaniu. Zakres zdarzeń i wglądu ustal w D-10. |
@@ -159,7 +162,7 @@ Tematy do warsztatu D-04:
 
 | ID | Możliwość | Status biznesowy | Priorytet wdrożenia | Uwaga |
 | --- | --- | --- | --- | --- |
-| INT-03 | Dystrybucja OTA i channel manager | Potwierdzone | Nieustalony | Import rezerwacji, zmian i anulowań z Booking.com. Wspólna pula z rivé. Obsługa aktualizuje na Booking.com ceny i dostępność ręcznie, a recepcja rozwiązuje konflikty. Możliwość dodania kolejnych integracji. [D-11](open-questions.md#d-11) |
+| INT-03 | Dystrybucja OTA i channel manager | Potwierdzone | Nieustalony | Import rezerwacji, zmian i anulowań z Booking.com. Wspólna pula z rivé. Obsługa aktualizuje na Booking.com ceny i dostępność ręcznie, a recepcja rozwiązuje konflikty. Możliwość dodania kolejnych integracji; Booking.com używany obecnie, integracja wcześnie, dwukierunkowa synchronizacja w drugim release, metoda i dostęp API do weryfikacji. [D-11](open-questions.md#d-11) |
 | INT-04 | Księgowość, eksport i dokumenty | Do decyzji | Nieustalony | Nie budujemy własnego systemu fiskalizacji bez analizy |
 | INT-05 | Kanały e-mail, SMS i kalendarz oraz dowód dostawy | Potwierdzone | Nieustalony | Kierunek integracyjny z ankiety. Ustal kanał, potwierdzenie dostawy lub synchronizacji i obsługę błędów dla komunikatów z CRM-02. |
 | INT-06 | Umowy integracji i eksport danych | Do decyzji | Nieustalony | Sprawdzić wersję, licencję, sandbox, limity, zakres zapisu, potwierdzenia i eksport po zakończeniu umowy. |
@@ -179,7 +182,7 @@ Tematy do warsztatu D-04:
 
 | ID | Możliwość | Status biznesowy | Priorytet wdrożenia | Uwaga |
 | --- | --- | --- | --- | --- |
-| ENG-01 | Ręczna obsługa podczas awarii | Potwierdzone | Nieustalony | Właściciel akceptuje procedurę ręczną. Uzgodnić zapis, wznowienie i rozliczanie rozbieżności. |
+| ENG-01 | Ręczna obsługa podczas awarii | Potwierdzone | Nieustalony | Priorytet odtworzenia to recepcja, wejścia i wpłaty. WWW pokazuje ofertę i kontakt, a przy niepewnej dostępności wstrzymuje zakup. Uzgodnić wznowienie i rozbieżności. [D-13](open-questions.md#d-13) |
 | ENG-02 | Monitoring, kopie i próbne odtworzenie | Do decyzji | Nieustalony | Przed produkcją pokaż monitoring i próbę odtworzenia w zakresie wybranego rozwiązania. Tolerancję przerwy i utraty danych ustal w D-13. |
 | ENG-03 | Odsyłacz do decyzji o dostawie i architekturze | Do decyzji | Nieustalony | Porównanie czterech wariantów i wybór architektury prowadzi [D-13](open-questions.md#d-13). |
 
@@ -206,11 +209,14 @@ Tematy do warsztatu D-04:
 | BKG-03 / BKG-04 → OPS-05 | Rezerwacja online lub telefoniczna przechodzi w wizytę i wspólny rachunek. |
 | BKG-05 → OPS-08 | Gość wybiera rodzaj noclegu, a recepcja przydziela konkretną jednostkę. |
 | OPS-02 → FIN-01 | Pozycja ma kategorię sprzedaży. |
+| CAT-01 / EVT-03 → FIN-01 | Przy zakupie pakietu utrwalamy podział wartości i jego podstawę. |
+| HR-01 / FAC-01 → FIN-04 | Wiarygodne zapisy czasu lub zadań mogą wspierać podział kosztów. Szczegółowy podział czasu pozostaje opcjonalny. |
+| INT-04 → FIN-04 | Dane kosztowe i dokumenty mogą zasilać controlling po uzgodnieniu źródła i zakresu. |
 | OPS-04 → FIN-02 | Rozliczenie ma dane do uzgodnienia z raportem obrotu. |
 | IAM-03 → FIN-03 | Uprawnienia rozstrzygają dostęp do raportów. |
 | HR-04 → EVT-02 | Dostępność personelu warunkuje termin zabiegu. |
 | INT-01 → OPS-04 | Sposób potwierdzenia wpłaty wpływa na zamknięcie. |
-| EVT-03 → BKG-02 | Pakiet korzysta z dostępności noclegu i pozostałych składowych. |
+| EVT-03 → BKG-02 | Pakiet korzysta z dostępności noclegu i pozostałych składowych. Przy zakupie retreatu muszą być dostępne wszystkie terminy programu. |
 | EVT-03 → OPS-08 | Rezerwacja określa liczbę osób z dostępem w pakiecie. Recepcja przypisuje dostęp konkretnym uczestnikom pobytu. |
 | OPS-05 → OPS-07 | Wspólny rachunek pozwala przypisać pozycje i rozdzielić wpłaty. |
 | INT-03 → BKG-02 | Kanały OTA korzystają z uzgodnionej dostępności. |
@@ -232,16 +238,16 @@ Tematy do warsztatu D-04:
 | Obszar | Funkcje | Reguły | Dane | Zależności | Wyjątki | UX | Integracje | Jakość | Dowód i granica pokrycia |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 01 Website i CMS | R | C | C | R | C | C | C | C | WEB-01/05: znamy redaktora, podgląd i kanał zakupu. Brakuje przebiegu wycofania oferty z aktywnymi zakupami i odpowiedzialności za aktualność tłumaczeń. |
-| 02 Katalog i ceny | C | C | C | R | C | W | C | C | CAT-01/02: nocleg za jednostkę, pakiet wg osób. Nadal nie wiadomo, która taryfa wygrywa przy zbiegu promocji ani co obowiązuje podczas zapłaty po zmianie cennika. |
-| 03 Rezerwacje i dostępność | R | R | R | R | C | R | C | C | BKG-02/03/06: znane blokady, dopłaty, zmiana terminu i atomowa zamiana jednostek. Wpłata potwierdzona przez operatora po wygaśnięciu blokady wymaga odróżnienia od ustalonej procedury spóźnionego przelewu. |
-| 04 SPA, vouchery, wydarzenia | R | C | C | R | C | C | C | C | EVT-02–06: Day SPA ma scenariusze od wejścia do zwrotu. Znamy częściową realizację vouchera i wpływ wydarzenia na pulę. Retreat bez dostępnej składowej i odwrócenie realizacji vouchera pozostają otwarte. |
-| 05 Gość i komunikacja | C | C | C | R | C | C | C | C | CRM-01/02: ustalono minimum przy wejściu i kontakt telefoniczny. Wspólny telefon dwóch osób nie wystarcza do scalenia historii. Brakuje reguły rozstrzygnięcia i odpowiedzialności za błędny kontakt. |
-| 06 Recepcja i rachunki | R | R | R | R | C | R | C | C | OPS-01/05/07: podział, ponowne przypisanie pozycji i zachowanie płatnika są opisane. Luka dotyczy m.in. błędu POS odkrytego po zamknięciu rachunku. |
+| 02 Katalog i ceny | C | C | C | R | C | W | C | C | CAT-01/02: nocleg za jednostkę, pakiet wg osób. Cena z formularza obowiązuje do końca blokady. Rozstrzygnięto opóźnione potwierdzenie wpłaty wykonanej przed terminem. Otwarte pozostają pierwszeństwo taryf i szybka wpłata faktycznie po terminie. |
+| 03 Rezerwacje i dostępność | R | R | R | R | C | R | C | C | BKG-02/03/06: znane blokady, dopłaty, zmiana terminu i atomowa zamiana jednostek. Gdy operator potwierdzi terminową wpłatę po wygaśnięciu blokady, system potwierdza nocleg po pierwotnej cenie, jeśli może zająć miejsce. [D-08](open-questions.md#d-08) |
+| 04 SPA, vouchery, wydarzenia | R | C | C | R | C | C | C | C | EVT-02–06: Day SPA ma scenariusze od wejścia do zwrotu. Znamy częściową realizację vouchera i wpływ wydarzenia na pulę. Retreat można sprzedać, gdy dostępne są wszystkie składowe. Otwarte pozostają utrata składowej po zakupie i odwrócenie realizacji vouchera. |
+| 05 Gość i komunikacja | C | C | C | R | C | C | C | C | CRM-01/02: ustalono minimum przy wejściu i kontakt telefoniczny. Gość zarządza wskazaną rezerwacją przez osobny link. [D-05](open-questions.md#d-05). Wspólny telefon dwóch osób nie wystarcza do scalenia historii. Brakuje reguły rozstrzygnięcia i odpowiedzialności za błędny kontakt. |
+| 06 Recepcja i rachunki | R | R | R | R | C | R | C | C | OPS-01/05/07: podział, ponowne przypisanie pozycji i zachowanie płatnika są opisane. Ustalono, kto może poprawić błąd POS po zamknięciu rachunku. Pozostają wyjątki dokumentowe i zakres uprawnień. |
 | 07 Gastronomia i POS | R | R | C | R | C | C | C | C | POS-02/03: znamy obciążenie folio i zapłatę od razu. Wymaga rozstrzygnięcia wyścig pomiędzy zamknięciem rachunku a dopisaniem zamówienia oraz sposób potwierdzania zapisu przez zewnętrzny POS. |
 | 08 Personel | R | C | C | R | C | R | C | C | HR-01/03: rejestracja i poprawianie czasu są rozwinięte. Dla grafików, absencji, wynagrodzeń i korekty zamkniętego okresu brakuje zasad rozliczenia. |
 | 09 Obiekt | R | R | C | R | C | R | W | C | FAC-01/02: wspólna lista sprzątania, decyzja recepcji przy wydaniu oraz blokada usterki mają przebiegi. Przy zmianie blokady nie ustalono, jak obsługa wykrywa nieaktualną dostępność u pośrednika. |
 | 10 Płatności i dokumenty | R | C | C | R | C | C | C | C | PAY-01/02: potwierdzenie karty na terminalu w obiekcie jest ręczne, przelew i zwrot mają wskazanych operatorów czynności. Otwarte dowody wykonania zwrotu, dokumenty i odpowiedzialność przy rozbieżności. |
-| 11 Finanse | C | C | C | R | C | C | C | C | FIN-01/04/05: znany raport metod wpłat. Dla rentowności istnieje przykład porównawczy w D-09; okres, koszty i alokacja pakietów czekają na decyzję. Budżet i prognozy mają dopiero opis celu. |
+| 11 Finanse | C | C | C | R | C | C | C | C | FIN-01/04/05: znany raport metod wpłat. Zatwierdzono moment ujęcia korekt, podział wartości pakietów oraz zasady alokacji kosztów. Do sprawdzenia źródła, jakość pomiaru, konkretne klucze i definicje KPI. |
 | 12 Role i dostęp | C | C | C | R | C | C | C | C | IAM-02–05: znane ograniczenia widoku gastronomii i własnego czasu pracy. Brakuje właściciela uprawnień do eksportów i zamkniętych korekt oraz sposobu odebrania dostępu na wspólnym urządzeniu. |
 | 13 Integracje | C | C | C | R | C | C | C | C | INT-03/05/06: znamy kierunek wymiany z Booking.com i rozstrzyganie kolizji. Brakuje potwierdzonego dostępu, sposobu identyfikacji zmian i możliwości eksportu. Pozostałe kanały mają słabsze pokrycie. |
 | 14 Dane i migracja | C | C | C | C | C | W | C | C | DAT-01/02: wskazano minimalny zakres ewentualnej migracji. Brakuje próbki eksportu, reguł dopasowania sald, celów/okresów retencji i obsługi rozbieżności częściowo zrealizowanego vouchera. |

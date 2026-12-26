@@ -1,0 +1,42 @@
+---
+import Terms from "../components/LocalV1.astro";
+import Site from "../layouts/Site.astro";
+import GuestEmail from "../components/GuestEmail.astro";
+import { buttonClass } from "@rive/shared";
+---
+<Site title="Zasady i prywatność" description="Przykładowe warunki rezerwacji i informacje o przetwarzaniu danych w lokalnej wersji rivé.">
+  <article class="section doc">
+    <span class="eyebrow">Wersja local-v1</span>
+    <h1>Zasady i prywatność</h1>
+    <p class="rv-alert" data-tone="warning">Materiał przykładowy do testów lokalnych. Używaj wyłącznie fikcyjnych danych. Rezerwacje i płatności są symulowane.</p>
+    <Terms />
+    <h2 id="prywatnosc">Prywatność i cookies</h2>
+    <p>W tej lokalnej wersji rivé przechowuje testowe dane rezerwacji i kontaktu w celu obsługi pobytu, rozliczenia i odpowiedzi na pytania. Dostęp zależy od roli pracownika. Nie podawaj danych zdrowotnych, numerów kart ani danych prawdziwych osób.</p>
+    <p>Zapis na newsletter jest dobrowolny i niezależny od pobytu. Zapisujemy adres, cel, czas i wersję zgody. Wycofasz ją przez link uzyskany podczas zapisu. Wysyłka poza lokalne środowisko jest wyłączona.</p>
+    <p>Publiczna strona działa bez opcjonalnych plików cookie, reklam, zewnętrznych map i analityki. Korzysta z lokalnych zdjęć oraz fontów.</p>
+    <p>Prywatny link zawiera poufny klucz, który pozwala zmieniać jedną rezerwację lub wycofać zgodę na newsletter. Po otwarciu linku usuwamy klucz z paska adresu i przechowujemy go w historii bieżącej karty, aby strona działała po odświeżeniu. Nie udostępniaj linku. Na współdzielonym urządzeniu skorzystaj z okna prywatnego i zamknij je po zakończeniu.</p>
+    <p>Wnioski dotyczące danych weryfikuje obsługa. Część zapisów finansowych może wymagać zachowania. Administrator, terminy retencji i podstawy prawne wymagają ustalenia przed uruchomieniem sprzedaży.</p>
+    <form method="post" class="group" id="privacy">
+      <h3>Wniosek dotyczący danych</h3>
+      <GuestEmail id="privacy-email" />
+      <label class="rv-field">Rodzaj wniosku
+        <select name="kind" class="rv-input">
+          <option value="access">Dostęp do danych</option>
+          <option value="correct">Sprostowanie danych</option>
+          <option value="restrict">Ograniczenie przetwarzania</option>
+          <option value="erase">Usunięcie danych</option>
+        </select>
+      </label>
+      <button class={buttonClass()} type="submit">Złóż wniosek testowy</button>
+      <p class="rv-alert" role="status" hidden></p>
+    </form>
+  </article>
+</Site>
+<script>
+  import { api, type Inputs } from "@rive/shared";
+  import { bindInquiry } from "../scripts/forms";
+  bindInquiry("privacy", async (fields, key) => {
+    await api("privacyRequest", { email: fields.email, kind: fields.kind as Inputs["privacyRequest"]["kind"] }, key);
+    return "Wniosek przekazano do weryfikacji.";
+  });
+</script>

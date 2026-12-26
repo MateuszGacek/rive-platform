@@ -1,0 +1,86 @@
+---
+import Site from "../layouts/Site.astro";
+import Reception from "../components/Reception.astro";
+import GuestEmail from "../components/GuestEmail.astro";
+import { buttonClass } from "@rive/shared";
+---
+<Site title="Kontakt" description="Zapytaj recepcję rivé o pobyt, wizytę w Day SPA lub rezerwację masażu.">
+  <div class="section flow">
+    <div class="split">
+      <div class="copy">
+        <span class="eyebrow">Kontakt</span>
+        <h1>Recepcja rivé</h1>
+        <p>Masz pytanie o pobyt? Potrzebujesz pomocy z rezerwacją? W sprawie Day SPA i masaży wybierz kontakt telefoniczny.</p>
+        <p>recepcja@example.test</p>
+        <Reception />
+        <p class="note">Wersja lokalna. Kontakt jest symulowany, a dane służą wyłącznie do testów. <a href="/zasady/#prywatnosc">Jak przetwarzamy dane?</a></p>
+      </div>
+      <form class="group" method="post" id="contact">
+        <h2>Napisz do recepcji</h2>
+        <GuestEmail id="contact-email" />
+        <label class="rv-field">Wiadomość
+          <textarea name="message" minlength="2" maxlength="1500" class="rv-input" required placeholder="Wpisz przykładową wiadomość bez danych osobowych."></textarea>
+        </label>
+        <button class={buttonClass()} type="submit">Przekaż do lokalnej skrzynki</button>
+        <p hidden class="rv-alert" role="status"></p>
+      </form>
+    </div>
+    <section class="split" id="newsletter">
+      <img src="/images/pines.webp" alt="" width="720" height="440" loading="lazy" />
+      <form class="group" id="subscribe" method="post">
+        <h2>Newsletter</h2>
+        <p>Zapis testowy jest dobrowolny. Po zapisie otrzymasz tu link do wycofania zgody. Wysyłka wiadomości jest wyłączona.</p>
+        <GuestEmail id="newsletter-email" />
+        <label class="form-check"><input type="checkbox" required name="consent" />
+          <span>Chcę otrzymywać e-mailem informacje o ofercie rivé. <a href="/zasady/#prywatnosc">Prywatność (local-v1)</a></span>
+        </label>
+        <button class={buttonClass()} type="submit">Zapisz mnie</button>
+        <p hidden class="rv-alert" role="status"></p>
+        <a hidden id="withdraw-link" class="no-print">Przejdź do wycofania zgody</a>
+      </form>
+      <form class="group" id="unsubscribe" method="post" hidden>
+        <h2>Wycofanie zgody</h2>
+        <p>Po wycofaniu zgody adres zostanie wyłączony z testowej listy wysyłkowej.</p>
+        <button class={buttonClass("secondary")} type="submit">Wycofuję zgodę</button>
+        <p hidden class="rv-alert" role="status"></p>
+      </form>
+    </section>
+  </div>
+</Site>
+<script>
+  import { api } from "@rive/shared";
+  import { bindInquiry, byId, moveTo, privateAccess } from "../scripts/forms";
+  bindInquiry("contact", async (fields, key) => {
+    await api("contact", { email: fields.email, message: fields.message }, key);
+    return "Recepcja otrzymała wiadomość w lokalnej skrzynce.";
+  });
+  const link = byId<HTMLAnchorElement>("withdraw-link");
+  bindInquiry("subscribe", async (fields, key) => {
+    const { token } = await api("subscribe", { email: fields.email, consent: true }, key);
+    link.href = "/kontakt/#" + new URLSearchParams({ unsubscribe: token });
+    link.hidden = false;
+    return "Zapisano zgodę. Zachowaj prywatny link poniżej.";
+  });
+  function token() {
+    return privateAccess("unsubscribe").get("unsubscribe");
+  }
+  function displayForm() {
+    const withdrawal = Boolean(token());
+    byId("unsubscribe").hidden = !withdrawal;
+    byId("subscribe").hidden = withdrawal;
+    if (withdrawal) {
+      const confirm = byId("unsubscribe").querySelector("button")!;
+      confirm.hidden = false;
+      byId("unsubscribe").querySelector<HTMLElement>("[role=status]")!.hidden = true;
+      moveTo(confirm);
+    }
+  }
+  bindInquiry("unsubscribe", async (_, key) => {
+    await api("unsubscribe", { token: token() ?? "" }, key);
+    byId("unsubscribe").querySelector("button")!.hidden = true;
+    return "Zgoda wycofana. Zlecone wiadomości zostały wstrzymane.";
+  });
+  window.addEventListener("hashchange", displayForm);
+  window.addEventListener("popstate", displayForm);
+  displayForm();
+</script>

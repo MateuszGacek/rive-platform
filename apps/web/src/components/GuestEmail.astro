@@ -1,0 +1,10 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<div class="rv-field">
+  <label for={id + "-field"}>E-mail</label>
+  <input id={id + "-field"} type="email" name="email" class="rv-input" autocapitalize="off" autocomplete="off" required maxlength="254"
+    placeholder="gosc@example.test" aria-describedby={id} />
+  <span class="note" id={id}>Użyj adresu testowego, np. gosc@example.test.</span>
+</div>

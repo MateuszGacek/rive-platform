@@ -1,0 +1,89 @@
+---
+import "@rive/shared/style.css";
+import "../styles/site.css";
+import { buttonClass } from "@rive/shared";
+import { Menu } from "@lucide/astro";
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const links = [
+  ["/noclegi/", "Noclegi"],
+  ["/day-spa/", "Day SPA"],
+  ["/#pakiety", "Pakiety"],
+  ["/kontakt/", "Kontakt"],
+];
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title} · rivé</title>
+  </head>
+  <body class="guest">
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <header class="mast">
+      <a href="/" class="signature" aria-label="rivé Retreats & Forest Spa — strona główna">
+        <span class="rv-brand">rivé</span><span class="imprint">Retreats &amp; Forest Spa</span>
+      </a>
+      <button id="menu-trigger" class={buttonClass("tertiary","sm")} type="button" aria-expanded="false" aria-controls="sections">
+        <Menu size={19} aria-hidden="true" /> Menu
+      </button>
+      <nav id="sections" aria-label="Główna">
+        {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a>)}
+        <a href="/noclegi/#termin" class={buttonClass()}>Sprawdź dostępność</a>
+      </nav>
+    </header>
+    <main id="tresc" tabindex="-1"><slot /></main>
+    <footer class="end">
+      <div>
+        <a href="/" class="rv-brand" aria-label="rivé — strona główna">rivé</a>
+        <p>Wersja lokalna · zdjęcia i dane poglądowe</p>
+      </div>
+      <nav aria-label="Informacje dla gości">
+        <a href="/kontakt/">Recepcja i kontakt</a>
+        <a href="/kontakt/#newsletter">Newsletter</a>
+        <a href="/zasady/#rezerwacje">Warunki rezerwacji</a>
+        <a href="/zasady/#prywatnosc">Prywatność i cookies</a>
+        <a href="/zasady/#pomoc">Reklamacje i pomoc</a>
+      </nav>
+    </footer>
+    <script>
+      import { installCalendar } from "@rive/shared/calendar";
+      installCalendar();
+      const mast = document.querySelector<HTMLElement>(".mast")!;
+      function updateHeader() { mast.classList.toggle("scrolled", window.scrollY > 8); }
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+      new ResizeObserver(() => document.documentElement.style.setProperty("--mast-height", mast.offsetHeight + "px")).observe(mast);
+      document.querySelector(".skip")!.addEventListener("click", (event) => {
+        event.preventDefault();
+        const content = document.getElementById("tresc")!;
+        content.focus();
+        content.scrollIntoView();
+      });
+      const menu = document.getElementById("menu-trigger")!;
+      const nav = document.getElementById("sections")!;
+      function expand(open: boolean) {
+        menu.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("expanded", open);
+      }
+      menu.addEventListener("click", () => expand(menu.getAttribute("aria-expanded") !== "true"));
+      nav.addEventListener("click", () => expand(false));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+          expand(false);
+          menu.focus();
+        }
+      });
+      document.querySelector(".mast")!.addEventListener("focusout", (event) => {
+        if (event instanceof FocusEvent && event.relatedTarget instanceof Node && !menu.parentNode?.contains(event.relatedTarget)) expand(false);
+      });
+    </script>
+  </body>
+</html>

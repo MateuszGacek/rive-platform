@@ -1,0 +1,91 @@
+---
+import Site from "../layouts/Site.astro";
+import Period from "../components/Period.astro";
+import Reception from "../components/Reception.astro";
+import GuestEmail from "../components/GuestEmail.astro";
+import { buttonClass } from "@rive/shared";
+import { localV1 } from "../local-v1";
+---
+<Site title="Noclegi" description="Wybierz daty, liczbę osób oraz rodzaj noclegu i sprawdź pełny koszt pobytu w rivé.">
+  <div class="section flow">
+    <div class="copy">
+      <span class="eyebrow">Noclegi</span>
+      <h1>Twój pobyt w lesie</h1>
+      <p>Wybierz rodzaj noclegu. Numer pokoju otrzymasz w recepcji przy zameldowaniu.</p>
+    </div>
+    <Period />
+    <noscript>Włącz JavaScript, aby sprawdzić terminy, lub skontaktuj się z recepcją.</noscript>
+    <div id="results" class="group" tabindex="-1">
+      <h2 id="period-label">Wybierz termin</h2>
+      <p id="search-status" class="rv-alert" role="status">Sprawdzamy dostępność…</p>
+      <div id="list"></div>
+      <template id="row">
+        <article class="offer-row">
+          <img width="1120" height="790" alt="" />
+          <div>
+            <h3></h3>
+            <p class="capacity"></p>
+            <p class="quote"></p>
+          </div>
+          <div class="actions">
+            <button type="button" class={buttonClass()}>Wybierz</button>
+          </div>
+        </article>
+      </template>
+    </div>
+    <section hidden id="checkout" aria-labelledby="selected">
+      <form class="split inquiry" id="order" method="post" autocomplete="off">
+        <div class="flow">
+          <div class="copy">
+            <span class="eyebrow">Rezerwacja noclegu</span>
+            <h2 id="selected" tabindex="-1">Twój wybór</h2>
+            <p>To lokalna symulacja. Podaj wyłącznie fikcyjne dane. Płatności są testowe.</p>
+          </div>
+          <label class="rv-field">Imię i nazwisko
+            <input class="rv-input" name="name" required maxlength="120" placeholder="Gość Testowy" />
+          </label>
+          <GuestEmail id="booking-email" />
+          <div class="fields">
+            <label class="rv-field">Telefon (opcjonalnie)
+              <input class="rv-input" name="phone" type="tel" minlength="5" maxlength="24" />
+            </label>
+            <label class="rv-field">Godzina przyjazdu (opcjonalnie)
+              <input class="rv-input" name="arrivalTime" type="time"/>
+            </label>
+          </div>
+          <fieldset class="copy">
+            <legend>Jak wpłacisz zaliczkę?</legend>
+            <label class="form-check">
+              <input type="radio" name="method" value="fast" checked /> Szybka płatność w ciągu {localV1.fastHours} godzin
+            </label>
+            <label class="form-check" id="bank-option">
+              <input type="radio" name="method" value="transfer" /> Przelew bankowy w ciągu {localV1.transferHours} godzin
+            </label>
+            <p class="note" id="same-day" hidden>Przy przyjeździe dzisiaj dostępna jest szybka płatność.</p>
+          </fieldset>
+        </div>
+        <div class="group">
+          <h3>Podsumowanie</h3>
+          <p id="stay"></p>
+          <dl>
+            <div><dt>Łącznie brutto</dt><dd id="total"></dd></div>
+            <div><dt>Zaliczka</dt><dd id="deposit"></dd></div>
+            <div><dt>Na miejscu</dt><dd id="remaining"></dd></div>
+          </dl>
+          <p class="note">Cena obejmuje nocleg oraz wszystkie opłaty w tej ofercie. Rezerwację potwierdzimy po wpłacie zaliczki.</p>
+          <p class="note">Przy anulowaniu co najmniej {localV1.changeDays} dni przed przyjazdem zwracamy całą zaliczkę. Później zaliczka przepada.</p>
+          <p class="note">Sprzedawca testowy · rivé, recepcja@example.test · <a href="/zasady/#prywatnosc" target="_blank" rel="noopener">Prywatność</a> · <a href="/zasady/#pomoc" target="_blank" rel="noopener">Reklamacje i odstąpienie</a></p>
+          <label class="form-check"><input type="checkbox" required name="terms" />
+            <span>Akceptuję <a target="_blank" rel="noopener" href={localV1.path}>warunki rezerwacji ({localV1.version})</a>.</span>
+          </label>
+          <button type="submit" class={buttonClass("primary","lg")}>Rezerwuję z obowiązkiem zapłaty</button>
+          <p id="order-status" role="status" tabindex="-1" hidden class="rv-alert"></p>
+        </div>
+      </form>
+    </section>
+    <Reception />
+  </div>
+</Site>
+<script>
+  import "../scripts/checkout";
+</script>

@@ -1,0 +1,13 @@
+---
+import Site from "../../layouts/Site.astro";
+import Terms from "../../components/LocalV1.astro";
+import { localV1 } from "../../local-v1";
+---
+<Site title="Warunki rezerwacji · local-v1" description="Wersja warunków rezerwacji stosowana w lokalnych zamówieniach rivé.">
+  <article class="section doc">
+    <span class="eyebrow">Wersja {localV1.version}</span>
+    <h1>Rezerwacja noclegu</h1>
+    <p class="rv-alert" data-tone="warning">Wersja przykładowa. Rezerwacje i płatności są symulowane.</p>
+    <Terms />
+  </article>
+</Site>

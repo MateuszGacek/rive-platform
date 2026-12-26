@@ -1,0 +1,71 @@
+---
+import Site from "../layouts/Site.astro";
+import Reception from "../components/Reception.astro";
+import { buttonClass } from "@rive/shared";
+---
+<Site title="Day SPA" description="Wybierz dzień wizyty w Day SPA rivé i sprawdź, czy są wolne terminy. Ustal godzinę z recepcją.">
+  <div class="section split">
+    <article class="flow">
+      <div class="copy">
+        <span class="eyebrow">Wizyta bez noclegu</span>
+        <h1>Day SPA</h1>
+        <p>Wybierz dzień, a następnie zadzwoń do recepcji. Podczas rozmowy ustalisz godzinę, długość wizyty i liczbę osób.</p>
+      </div>
+      <form class="group" id="spa">
+        <div class="rv-field"><label for="day">Dzień wizyty</label><span class="rv-date"><input type="date" name="day" id="day" class="rv-input" required /><button type="button" class="rv-date-trigger" aria-haspopup="dialog" aria-label="Kalendarz · Dzień wizyty"></button></span></div>
+        <button type="submit" class={buttonClass()}>Sprawdź dostępność</button>
+        <p class="rv-alert" id="result" role="status" aria-atomic="true" hidden></p>
+      </form>
+      <Reception />
+    </article>
+    <div class="flow">
+      <img src="/images/spa.webp" alt="Drewniana balia wśród drzew" width="1120" height="790"/>
+      <div class="copy">
+        <h2>W swoim rytmie</h2>
+        <p>Zaplanuj wizytę na godzinę, dwie lub cztery. Za zwykłe wejście zapłacisz według rzeczywistego czasu pobytu.</p>
+        <p>Możesz też wybrać pakiet czterogodzinny w stałej cenie. Wcześniejsze wyjście nie obniża ceny pakietu. Za każdą dodatkową minutę obowiązuje dopłata.</p>
+        <p>Na masaż umówisz się telefonicznie w recepcji.</p>
+      </div>
+    </div>
+  </div>
+</Site>
+<script>
+  import { api } from "@rive/shared";
+  import { asDate, asMoney, byId, message, today } from "../scripts/forms";
+  const day = byId<HTMLInputElement>("day");
+  const result = byId("result");
+  let revision = 0;
+  async function check() {
+    const current = ++revision;
+    if (!day.value || !day.validity.valid) {
+      message(result, "Wybierz prawidłowy dzień.", "warning");
+      return;
+    }
+    message(result, "Sprawdzamy terminy…");
+    try {
+      const response = await api("spaAvailability", { day: day.value });
+      if (current !== revision || day.value !== response.day) return;
+      const hours = asDate(response.day) + " · " + response.opens + "–" + response.closes + ". ";
+      const rates = " Jedna osoba płaci " + asMoney(response.minuteRate) + " za minutę lub " +
+        asMoney(response.packagePrice) + " za pakiet 4 godz.";
+      if (response.available) {
+        message(result, hours + "Są wolne terminy dla co najmniej jednej osoby. Dostępność dla grupy potwierdzi recepcja." + rates, "success");
+      } else {
+        message(result, hours + "Brak wolnych terminów. Wybierz inny dzień." + rates, "warning");
+      }
+    } catch {
+      if (current === revision) message(result, "Nie udało się sprawdzić dostępności. Spróbuj ponownie lub zadzwoń do recepcji.", "error");
+    }
+  }
+  day.addEventListener("input", () => { revision++; message(result, ""); });
+  day.addEventListener("change", check);
+  byId("spa").addEventListener("submit", (event) => {
+    event.preventDefault();
+    void check();
+  });
+  void today().then((date) => {
+    day.min = date;
+    if (!day.value) day.value = date;
+    return check();
+  });
+</script>

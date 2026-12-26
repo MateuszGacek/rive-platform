@@ -7,6 +7,10 @@ Start with the [point of resumption](PROJECT-STATUS.md), then read the [project 
 | Document | Purpose |
 | --- | --- |
 | [Project status](PROJECT-STATUS.md) | Active phase, recent decisions, blockers and next step |
+| [Uwagi właściciela](design/owner-review.md) | Pierwsza iteracja interfejsu i weryfikacja |
+| [Odbiór lokalny](product/local-release-report.md) | Pokrycie wszystkich kart, przebiegi i dowody |
+| [Uruchomienie i awarie](product/local-operations.md) | Środowiska, odtwarzanie, prywatność i ograniczenia |
+| [Lista kontrolna](product/release-checklist.md) | Oddzielna ocena wersji lokalnej i warunków publikacji |
 | [Project roadmap](PROJECT-ROADMAP.md) | Platform-wide goals, phases, dependencies and approval criteria |
 | [Product vision](product/vision.md) | Product intent, outcomes and boundaries; not a feature specification |
 | [Design system v0.1](design/design-system.md) | Draft brand palette, interface principles, accessibility, and change management |

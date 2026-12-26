@@ -1,0 +1,100 @@
+---
+import Site from "../layouts/Site.astro";
+import Period from "../components/Period.astro";
+import { ArrowRight } from "@lucide/astro";
+import { buttonClass } from "@rive/shared";
+---
+<Site title="Retreats & Forest Spa" description="Wybierz nocleg w otoczeniu lasu lub zaplanuj wizytę w Day SPA rivé.">
+  <section class="hero" aria-labelledby="welcome">
+    <img class="hero-photo" fetchpriority="high" src="/images/forest.webp" width="2220" height="1020" alt="" />
+    <div class="hero-content">
+      <h1 id="welcome">Zatrzymaj się<br/>bliżej natury.</h1>
+      <Period />
+    </div>
+  </section>
+  <section class="features" aria-label="Oferta wypoczynku">
+    <a id="published" class="feature" href="/noclegi/">
+      <img src="/images/room.webp" alt="" width="1120" height="790" />
+      <div>
+        <h2>Noclegi</h2>
+        <p>Komfortowy odpoczynek w otoczeniu lasu.</p>
+        <span class="more"><ArrowRight aria-hidden="true" /></span>
+      </div>
+    </a>
+    <a class="feature" href="/day-spa/">
+      <img src="/images/spa.webp" alt="" width="1120" height="790" />
+      <div>
+        <h2>Day SPA</h2>
+        <p>Regeneracja, spokój i głęboki oddech.</p>
+        <span class="more"><ArrowRight aria-hidden="true" /></span>
+      </div>
+    </a>
+  </section>
+  <section id="pakiety" class="section split">
+    <div class="copy">
+      <span class="eyebrow">Pakiety</span>
+      <h2>Cztery godziny w Day SPA</h2>
+      <p>Stała cena za cztery godziny odpoczynku. Jeśli zechcesz zostać dłużej, za dodatkowy czas zapłacisz według stawki minutowej.</p>
+      <a href="/day-spa/" class={buttonClass("secondary")}>Zaplanuj wizytę <ArrowRight size={18} aria-hidden="true" /></a>
+    </div>
+    <img loading="lazy" src="/images/pines.webp" width="720" height="440" alt="Las skryty we mgle" />
+  </section>
+  <section id="wydarzenia" class="section flow" aria-labelledby="event-title" hidden>
+    <h2 id="event-title">Nadchodzące wydarzenia</h2>
+    <div id="program"></div>
+    <template id="event-card">
+      <article class="event-row">
+        <div>
+          <time></time>
+          <p class="note"></p>
+        </div>
+        <div class="copy">
+          <h3></h3>
+          <p class="event-details"></p>
+        </div>
+        <a class={buttonClass("secondary")} href="/kontakt/">Zapytaj o bilety <ArrowRight size={18} aria-hidden="true" /></a>
+      </article>
+    </template>
+  </section>
+</Site>
+<script>
+  import { asMoney, byId, initPeriod } from "../scripts/forms";
+  void initPeriod();
+
+  function showEvents(events: unknown) {
+    if (!Array.isArray(events)) return;
+    const listing = byId("program");
+    const formatter = new Intl.DateTimeFormat("pl-PL", {
+      dateStyle: "long", timeStyle: "short", timeZone: "Europe/Warsaw",
+    });
+    for (const event of events) {
+      if (!event || typeof event.name !== "string" || typeof event.description !== "string" ||
+          !Number.isSafeInteger(event.price) || event.price <= 0 || typeof event.startsAt !== "string" ||
+          !(Date.parse(event.startsAt) > Date.now())) continue;
+      const card = byId<HTMLTemplateElement>("event-card").content.cloneNode(true) as DocumentFragment;
+      card.querySelector("h3")!.textContent = event.name;
+      card.querySelector(".event-details")!.textContent = event.description;
+      card.querySelector(".note")!.textContent = asMoney(event.price) + " za bilet";
+      const time = card.querySelector("time")!;
+      time.dateTime = event.startsAt;
+      time.textContent = formatter.format(new Date(event.startsAt));
+      card.querySelector("a")!.setAttribute("aria-label", "Zapytaj o bilety — " + event.name);
+      listing.append(card);
+    }
+    byId("wydarzenia").hidden = !listing.childElementCount;
+  }
+
+  async function publishedOffer() {
+    const response = await fetch("/published.json", { cache: "no-store" });
+    if (!response.ok) return;
+    const { title, description, photo, events } = await response.json();
+    showEvents(events);
+    if (typeof title !== "string" || typeof description !== "string" || !["room","forest","spa"].includes(photo)) return;
+    const link = document.querySelector("#published")!;
+    link.querySelector("h2")!.textContent = title;
+    link.querySelector("p")!.textContent = description;
+    link.querySelector("img")!.src = "/images/" + photo + ".webp";
+  }
+  // The static fallback also works if publication storage is unavailable.
+  void publishedOffer().catch(() => undefined);
+</script>

@@ -1,0 +1,79 @@
+---
+import Site from "../layouts/Site.astro";
+import Reception from "../components/Reception.astro";
+import { buttonClass } from "@rive/shared";
+import Terms from "../components/LocalV1.astro";
+import { localV1 } from "../local-v1";
+---
+<Site title="Twoja rezerwacja" description="Sprawdź stan rezerwacji i rozliczenie zaliczki w rivé.">
+  <article class="section doc book-info">
+    <span class="eyebrow">Twój pobyt</span>
+    <h1 id="booking-heading" tabindex="-1">Twoja rezerwacja</h1>
+    <p id="booking-status" class="rv-alert" role="status">Sprawdzamy stan rezerwacji…</p>
+    <div id="booking-info" class="group" hidden>
+      <h2 id="lodging"></h2>
+      <dl>
+        <div><dt>Termin</dt><dd id="dates"></dd></div>
+        <div><dt>Liczba osób</dt><dd id="number"></dd></div>
+        <div><dt>Rezerwujący</dt><dd id="guest"></dd></div>
+        <div><dt>Nocleg brutto</dt><dd id="price"></dd></div>
+        <div><dt>Zaliczka</dt><dd id="advance"></dd></div>
+        <div><dt>Wpłaty po zwrotach</dt><dd id="paid"></dd></div>
+        <div id="due-row"><dt id="due-label">Pozostało</dt><dd id="due"></dd></div>
+        <div><dt>Numer rezerwacji</dt><dd id="reference"></dd></div>
+      </dl>
+      <p class="rv-alert" id="settlement" hidden></p>
+      <p class="note">Oferta obejmuje nocleg ze wszystkimi opłatami za pokój. Numer pokoju poda recepcja przy zameldowaniu. Sprzedawca testowy · rivé, recepcja@example.test.</p>
+      <p class="note">Warunki <a id="version" href={localV1.path}></a>. Anulowanie co najmniej {localV1.changeDays} dni przed przyjazdem daje prawo do pełnego zwrotu zaliczki. Później zaliczka przepada.</p>
+      <div id="original" class="copy" hidden>
+        <h3>Pierwotne zamówienie</h3>
+        <p id="original-terms"></p>
+      </div>
+      <div id="hold" class="copy no-print" hidden>
+        <p id="deadline"></p>
+        <button id="pay" type="button" class={buttonClass("primary","lg")}>Symuluj wpłatę zaliczki</button>
+        <p id="bank" hidden>W tej symulacji przelew księguje recepcja. Po zaksięgowaniu wybierz „Odśwież stan”.</p>
+        <p class="note">Symulacja lokalna. Żadne środki nie zostaną pobrane.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class={buttonClass("secondary")} id="print">Drukuj lub zapisz PDF</button>
+        <button type="button" class={buttonClass("secondary")} id="copy">Kopiuj prywatny link</button>
+      </div>
+      <p id="copied" role="status" class="note no-print">Użyj przycisku „Kopiuj prywatny link”, aby wrócić do rezerwacji. Link pozwala wprowadzać zmiany. Zachowaj go dla siebie.</p>
+      <input id="private-link" class="rv-input no-print" aria-label="Prywatny link do rezerwacji" readonly hidden />
+      <div class="print-only"><Terms /></div>
+    </div>
+    <p hidden id="feedback" role="status" class="rv-alert no-print" tabindex="-1"></p>
+    <div id="changes" class="group no-print" hidden>
+      <h2>Zmiany w rezerwacji</h2>
+      <details id="move">
+        <summary>Zmień termin pobytu</summary>
+        <form class="copy" id="reprice" method="post">
+          <div class="fields">
+            <div class="rv-field"><label for="new-from">Nowy przyjazd</label><span class="rv-date"><input type="date" id="new-from" class="rv-input" required /><button type="button" class="rv-date-trigger" aria-haspopup="dialog" aria-label="Kalendarz · Nowy przyjazd"></button></span></div>
+            <div class="rv-field"><label for="new-to">Nowy wyjazd</label><span class="rv-date"><input type="date" id="new-to" class="rv-input" required /><button type="button" class="rv-date-trigger" aria-haspopup="dialog" aria-label="Kalendarz · Nowy wyjazd"></button></span></div>
+          </div>
+          <button type="submit" class={buttonClass("secondary")}>Sprawdź nową cenę</button>
+          <p id="quote" role="status" hidden class="rv-alert"></p>
+          <button id="change-dates" hidden type="button" class={buttonClass()}>Potwierdź zmianę terminu</button>
+        </form>
+      </details>
+      <p class="note" id="near" hidden>W sprawie zmiany terminu skontaktuj się z recepcją.</p>
+      <details id="withdraw">
+        <summary>Anuluj rezerwację</summary>
+        <div class="copy">
+          <p id="consequence"></p>
+          <button type="button" id="cancel" class={buttonClass("destructive")}>Potwierdzam anulowanie</button>
+        </div>
+      </details>
+    </div>
+    <div class="actions">
+      <button id="reload" type="button" class={buttonClass("secondary")}>Odśwież stan</button>
+      <a href="/noclegi/" class={buttonClass("tertiary")}>Znajdź inny nocleg</a>
+    </div>
+    <div class="no-print"><Reception /></div>
+  </article>
+</Site>
+<script>
+  import "../scripts/manage";
+</script>

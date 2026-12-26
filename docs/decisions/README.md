@@ -32,3 +32,7 @@ Links to relevant requirements, issues or other decisions.
 ```
 
 Changes to accepted decisions require a new linked record or a clearly reviewed update; don't silently rewrite history. Keep sensitive details out of this public repository.
+
+## Records
+
+- [ADR-0001 — Product and technical foundation](0001-product-and-technical-foundation.md) — Accepted direction, 2026-12-26.

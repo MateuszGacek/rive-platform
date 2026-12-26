@@ -1,0 +1,17 @@
+---
+import { Phone } from "@lucide/astro";
+import { buttonClass } from "@rive/shared";
+---
+<div class="copy">
+  <a id="reception-call" href="#telefon" class={buttonClass("secondary")}><Phone size={17} aria-hidden="true" /> Zadzwoń do recepcji</a>
+  <span class="note" id="telefon" role="status">+48 000 000 000 · numer testowy</span>
+</div>
+<script>
+  const link = document.querySelector<HTMLAnchorElement>("#reception-call")!;
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("telefon")!.textContent =
+      "Symulacja połączenia z recepcją · +48 000 000 000. Połączenia telefoniczne są wyłączone.";
+  });
+  link.href = "tel:+48000000000";
+</script>

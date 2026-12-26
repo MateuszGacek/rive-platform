@@ -1,0 +1,16 @@
+{
+  "name": "@rive/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "@astrojs/check": "0.9.12",
+    "@lucide/astro": "1.96.0",
+    "@rive/shared": "workspace:*"
+  }
+}
