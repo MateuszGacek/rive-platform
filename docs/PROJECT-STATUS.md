@@ -8,6 +8,8 @@
 
 **Pierwsza iteracja po ocenie właściciela · 2026-12-26.** Mateusz zlecił dopracowanie interfejsu na Sol i publikację sprawdzonego projektu na main. [Siedem uwag i dowody](design/owner-review.md) obejmują nawigację, fokus, wybór opcji i dat oraz przewijanie. Wersja lokalna zachowuje bazę i sesje. Punkt wznowienia to ocena interakcji przez właściciela na stronie i w panelu. [Wyniki testów](product/local-release-report.md).
 
+**Warstwa wizualna WWW · Confirmed, 2026-12-26.** Właściciel wybrał kierunek [A · Światło w lesie](design/visual-directions.md) i zlecił dodanie go do projektu razem z ruchem. Wdrożono lokalnie nowy wygląd wszystkich stron gościa i obrót K3 między stroną główną, Noclegami, Kontaktem i Day SPA. Panel, API i reguły rezerwacji bez zmian. Do odbioru przez właściciela: wygląd, nowe teksty i tempo obrotu. Zmiany są zapisane lokalnie, bez publikacji. [Plan](design/visual-plan.md) · [Brief](design/visual-brief.md)
+
 ## Historia przygotowań
 
 **Aktualizacja 2026-12-26. Fazy 2 · Business & Domain Discovery i 3 · Product Architecture domknięte na poziomie granic; aktywna faza 4 · Technical Architecture.** Właściciel potwierdził kierunek całej platformy i zgodę na zamknięcie dotychczasowego etapu. [Nadrzędna roadmapa](PROJECT-ROADMAP.md) pozostaje w mocy. Do rozstrzygnięcia pozostają decyzje techniczne, wersje, wdrożenia i kontrakty integracji; zakres pierwszej dostawy i rozpoczęcie developmentu nadal wymagają osobnych decyzji.

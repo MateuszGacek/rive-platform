@@ -1,6 +1,12 @@
 ---
 import "@rive/shared/style.css";
+import "@fontsource-variable/brygada-1918";
+import "@fontsource-variable/hanken-grotesk";
+import brygada from "@fontsource-variable/brygada-1918/files/brygada-1918-latin-wght-normal.woff2?url";
+import brygadaPl from "@fontsource-variable/brygada-1918/files/brygada-1918-latin-ext-wght-normal.woff2?url";
+import hanken from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
 import "../styles/site.css";
+import "../styles/turn.css";
 import { buttonClass } from "@rive/shared";
 import { Menu } from "@lucide/astro";
 interface Props {
@@ -23,20 +29,23 @@ const links = [
     <meta name="description" content={description} />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#264033" />
     <title>{title} · rivé</title>
+    {[brygada, brygadaPl, hanken].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <script is:inline src="/turn.js"></script>
   </head>
   <body class="guest">
     <a class="skip" href="#tresc">Przejdź do treści</a>
     <header class="mast">
       <a href="/" class="signature" aria-label="rivé Retreats & Forest Spa — strona główna">
-        <span class="rv-brand">rivé</span><span class="imprint">Retreats &amp; Forest Spa</span>
+        <span class="rv-brand">rivé</span>
       </a>
       <button id="menu-trigger" class={buttonClass("tertiary","sm")} type="button" aria-expanded="false" aria-controls="sections">
         <Menu size={19} aria-hidden="true" /> Menu
       </button>
       <nav id="sections" aria-label="Główna">
         {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a>)}
-        <a href="/noclegi/#termin" class={buttonClass()}>Sprawdź dostępność</a>
+        <a href="/noclegi/" class={buttonClass("secondary")}>Sprawdź dostępność</a>
       </nav>
     </header>
     <main id="tresc" tabindex="-1"><slot /></main>

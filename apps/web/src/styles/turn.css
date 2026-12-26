@@ -1,0 +1,42 @@
+/* Both pages rotate around one shared edge with the same easing, so the corner stays closed. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  /* The lights come on once, when the guest arrives directly. */
+  .arriving .hero-photo { animation: lights-on 1.5s cubic-bezier(.3,0,.2,1) both; }
+}
+@keyframes lights-on {
+  from { filter: brightness(.4) saturate(.65); }
+}
+::view-transition { background: #0f1d16; }
+::view-transition-image-pair(root) { animation: step-back .68s cubic-bezier(.45,.05,.2,1) both; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  /* Longhands on purpose: the CSS minifier turns a shorthand without a name into "none". */
+  animation-duration: .68s;
+  animation-timing-function: cubic-bezier(.45,.05,.2,1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+  backface-visibility: hidden;
+}
+html:active-view-transition-type(right)::view-transition-old(root) { animation-name: leave-left; }
+html:active-view-transition-type(right)::view-transition-new(root) { animation-name: enter-right; }
+html:active-view-transition-type(left)::view-transition-old(root) { animation-name: leave-right; }
+html:active-view-transition-type(left)::view-transition-new(root) { animation-name: enter-left; }
+@keyframes leave-left {
+  from { transform: perspective(170vw) translateZ(-50vw) rotateY(0deg) translateZ(50vw); filter: brightness(1); }
+  to { transform: perspective(170vw) translateZ(-50vw) rotateY(-90deg) translateZ(50vw); filter: brightness(.35); }
+}
+@keyframes enter-right {
+  from { transform: perspective(170vw) translateZ(-50vw) rotateY(90deg) translateZ(50vw); filter: brightness(.35); }
+  to { transform: perspective(170vw) translateZ(-50vw) rotateY(0deg) translateZ(50vw); filter: brightness(1); }
+}
+@keyframes leave-right {
+  from { transform: perspective(170vw) translateZ(-50vw) rotateY(0deg) translateZ(50vw); filter: brightness(1); }
+  to { transform: perspective(170vw) translateZ(-50vw) rotateY(90deg) translateZ(50vw); filter: brightness(.35); }
+}
+@keyframes enter-left {
+  from { transform: perspective(170vw) translateZ(-50vw) rotateY(-90deg) translateZ(50vw); filter: brightness(.35); }
+  to { transform: perspective(170vw) translateZ(-50vw) rotateY(0deg) translateZ(50vw); filter: brightness(1); }
+}
+@keyframes step-back { 50% { scale: .9; } }

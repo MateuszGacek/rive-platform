@@ -8,9 +8,11 @@
     "typecheck": "astro check"
   },
   "dependencies": {
-    "astro": "7.5.3",
     "@astrojs/check": "0.9.12",
+    "@fontsource-variable/brygada-1918": "6.0.0",
+    "@fontsource-variable/hanken-grotesk": "6.0.0",
     "@lucide/astro": "1.96.0",
-    "@rive/shared": "workspace:*"
+    "@rive/shared": "workspace:*",
+    "astro": "7.5.3"
   }
 }

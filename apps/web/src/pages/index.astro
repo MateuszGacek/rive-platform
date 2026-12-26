@@ -1,43 +1,44 @@
 ---
 import Site from "../layouts/Site.astro";
 import Period from "../components/Period.astro";
-import { ArrowRight } from "@lucide/astro";
 import { buttonClass } from "@rive/shared";
 ---
 <Site title="Retreats & Forest Spa" description="Wybierz nocleg w otoczeniu lasu lub zaplanuj wizytę w Day SPA rivé.">
   <section class="hero" aria-labelledby="welcome">
-    <img class="hero-photo" fetchpriority="high" src="/images/forest.webp" width="2220" height="1020" alt="" />
+    <picture>
+      <source media="(max-width: 640px)" srcset="/images/forest-phone.webp" width="1000" height="847" />
+      <img class="hero-photo" fetchpriority="high" src="/images/forest-wide.webp" width="2220" height="1020" alt="Oświetlony drewniany dom w lesie o zmierzchu" />
+    </picture>
     <div class="hero-content">
-      <h1 id="welcome">Zatrzymaj się<br/>bliżej natury.</h1>
+      <h1 id="welcome">Zatrzymaj się bliżej natury</h1>
       <Period />
     </div>
   </section>
-  <section class="features" aria-label="Oferta wypoczynku">
-    <a id="published" class="feature" href="/noclegi/">
+  <section class="window" aria-label="Oferta wypoczynku">
+    <a id="published" class="pane stay" href="/noclegi/">
       <img src="/images/room.webp" alt="" width="1120" height="790" />
       <div>
         <h2>Noclegi</h2>
-        <p>Komfortowy odpoczynek w otoczeniu lasu.</p>
-        <span class="more"><ArrowRight aria-hidden="true" /></span>
+        <p>Studio dla dwóch osób albo apartament dla czterech. Wybierz daty, a pokażemy koszt całego pobytu.</p>
+        <span class="go">Sprawdź noclegi</span>
       </div>
     </a>
-    <a class="feature" href="/day-spa/">
+    <a class="pane spa" href="/day-spa/">
       <img src="/images/spa.webp" alt="" width="1120" height="790" />
       <div>
         <h2>Day SPA</h2>
-        <p>Regeneracja, spokój i głęboki oddech.</p>
-        <span class="more"><ArrowRight aria-hidden="true" /></span>
+        <p>Przyjedź bez noclegu. Wybierz dzień, a godzinę ustalisz telefonicznie z recepcją.</p>
+        <span class="go">Sprawdź dzień wizyty</span>
       </div>
     </a>
   </section>
-  <section id="pakiety" class="section split">
+  <section id="pakiety" class="pack">
+    <div class="hours" role="img" aria-label="Las we mgle widziany przez okno"><i></i><i></i><i></i><i></i></div>
     <div class="copy">
-      <span class="eyebrow">Pakiety</span>
       <h2>Cztery godziny w Day SPA</h2>
-      <p>Stała cena za cztery godziny odpoczynku. Jeśli zechcesz zostać dłużej, za dodatkowy czas zapłacisz według stawki minutowej.</p>
-      <a href="/day-spa/" class={buttonClass("secondary")}>Zaplanuj wizytę <ArrowRight size={18} aria-hidden="true" /></a>
+      <p>Stała cena za cztery godziny. Jeśli zostaniesz dłużej, zapłacisz za każdą dodatkową minutę.</p>
+      <a href="/day-spa/" class={buttonClass("secondary")}>Zaplanuj wizytę</a>
     </div>
-    <img loading="lazy" src="/images/pines.webp" width="720" height="440" alt="Las skryty we mgle" />
   </section>
   <section id="wydarzenia" class="section flow" aria-labelledby="event-title" hidden>
     <h2 id="event-title">Nadchodzące wydarzenia</h2>
@@ -52,7 +53,7 @@ import { buttonClass } from "@rive/shared";
           <h3></h3>
           <p class="event-details"></p>
         </div>
-        <a class={buttonClass("secondary")} href="/kontakt/">Zapytaj o bilety <ArrowRight size={18} aria-hidden="true" /></a>
+        <a class={buttonClass("secondary")} href="/kontakt/">Zapytaj o bilety</a>
       </article>
     </template>
   </section>

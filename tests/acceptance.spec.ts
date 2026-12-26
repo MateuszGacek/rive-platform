@@ -118,12 +118,13 @@ test('R08 R09 R11 CMS, responsive screens, shared button token, keyboard and acc
   page.on('console', (m) => {
     if (m.text().includes('Content Security Policy')) errs.push(m.text())
   })
-  const checkToken = async () => {
+  // Direction A uses Oak for the main action on the guest site. The panel keeps Forest.
+  const checkToken = async (expected: string) => {
     const first = page.locator('.rv-primary:visible').first()
     await first.waitFor()
     const color = () => first.evaluate((el) => getComputedStyle(el).backgroundColor)
     const original = await color()
-    expect(original).toBe('rgb(38, 64, 51)')
+    expect(original).toBe(expected)
     await page.evaluate(() => document.documentElement.style.setProperty('--button-primary', '#373456'))
     await expect.poll(color).toBe('rgb(55, 52, 86)')
     await page.evaluate(() => document.documentElement.style.removeProperty('--button-primary'))
@@ -131,7 +132,7 @@ test('R08 R09 R11 CMS, responsive screens, shared button token, keyboard and acc
   }
   await page.goto(web)
   await expect(page.locator('#published h2')).toHaveText('Leśne studio')
-  await checkToken()
+  await checkToken('rgb(194, 163, 125)')
   await page.goto(panel + '/catalog.html')
   await byButton(page, 'Otwórz okno').click()
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -139,7 +140,7 @@ test('R08 R09 R11 CMS, responsive screens, shared button token, keyboard and acc
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await signIn(page, 'admin')
   await expect(page.getByRole('heading', { name: 'Dziś w rivé' })).toBeVisible()
-  await checkToken()
+  await checkToken('rgb(38, 64, 51)')
   await audit(page)
   for (const width of [1440, 820, 390, 320]) {
     await page.setViewportSize({ width, height: 900 })

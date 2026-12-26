@@ -14,6 +14,7 @@ Start with the [point of resumption](PROJECT-STATUS.md), then read the [project 
 | [Project roadmap](PROJECT-ROADMAP.md) | Platform-wide goals, phases, dependencies and approval criteria |
 | [Product vision](product/vision.md) | Product intent, outcomes and boundaries; not a feature specification |
 | [Design system v0.1](design/design-system.md) | Draft brand palette, interface principles, accessibility, and change management |
+| [Plan warstwy wizualnej WWW](design/visual-plan.md) · [brief](design/visual-brief.md) · [kierunki](design/visual-directions.md) | Proposed: audyt, research, kierunki, próby kostki i etapy |
 | [Product capability map](product/capability-map.md) | Business areas, feature IDs, dependencies and eight-dimension discovery coverage |
 | [Pytania i decyzje](product/open-questions.md) | Decisions to make and evidence needed across the 15 areas |
 | [Słownik biznesowy](product/business-glossary.md) | Shared vocabulary for discovery, demos and acceptance tests |

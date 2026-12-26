@@ -8,23 +8,20 @@ import { localV1 } from "../local-v1";
 ---
 <Site title="Noclegi" description="Wybierz daty, liczbę osób oraz rodzaj noclegu i sprawdź pełny koszt pobytu w rivé.">
   <div class="section flow">
-    <div class="copy">
-      <span class="eyebrow">Noclegi</span>
-      <h1>Twój pobyt w lesie</h1>
-      <p>Wybierz rodzaj noclegu. Numer pokoju otrzymasz w recepcji przy zameldowaniu.</p>
-    </div>
+    <h1>Twój pobyt w lesie</h1>
     <Period />
     <noscript>Włącz JavaScript, aby sprawdzić terminy, lub skontaktuj się z recepcją.</noscript>
-    <div id="results" class="group" tabindex="-1">
+    <div id="results" class="results" tabindex="-1">
       <h2 id="period-label">Wybierz termin</h2>
       <p id="search-status" class="rv-alert" role="status">Sprawdzamy dostępność…</p>
       <div id="list"></div>
       <template id="row">
-        <article class="offer-row">
+        <article class="offer sheet">
           <img width="1120" height="790" alt="" />
           <div>
             <h3></h3>
             <p class="capacity"></p>
+            <p class="price"><strong></strong> za cały pobyt</p>
             <p class="quote"></p>
           </div>
           <div class="actions">
@@ -34,10 +31,9 @@ import { localV1 } from "../local-v1";
       </template>
     </div>
     <section hidden id="checkout" aria-labelledby="selected">
-      <form class="split inquiry" id="order" method="post" autocomplete="off">
+      <form class="split inquiry sheet" id="order" method="post" autocomplete="off">
         <div class="flow">
           <div class="copy">
-            <span class="eyebrow">Rezerwacja noclegu</span>
             <h2 id="selected" tabindex="-1">Twój wybór</h2>
             <p>To lokalna symulacja. Podaj wyłącznie fikcyjne dane. Płatności są testowe.</p>
           </div>
@@ -64,7 +60,7 @@ import { localV1 } from "../local-v1";
             <p class="note" id="same-day" hidden>Przy przyjeździe dzisiaj dostępna jest szybka płatność.</p>
           </fieldset>
         </div>
-        <div class="group">
+        <div class="summary">
           <h3>Podsumowanie</h3>
           <p id="stay"></p>
           <dl>
@@ -83,7 +79,10 @@ import { localV1 } from "../local-v1";
         </div>
       </form>
     </section>
-    <Reception />
+    <div class="copy">
+      <p>Numer pokoju otrzymasz w recepcji przy zameldowaniu. Wolisz porozmawiać o pobycie?</p>
+      <Reception />
+    </div>
   </div>
 </Site>
 <script>

@@ -49,8 +49,9 @@ async function bookStay() {
         const card = byId<HTMLTemplateElement>("row").content.cloneNode(true) as DocumentFragment;
         card.querySelector("img")!.src = offer.pool === "studio" ? "/images/room.webp" : "/images/suite.webp";
         card.querySelector("h3")!.textContent = offer.name;
-        card.querySelector(".capacity")!.textContent = "Maksymalnie " + offer.capacity + " os. · " + asMoney(offer.nightly) + " / noc";
-        card.querySelector(".quote")!.textContent = "Cały pobyt " + asMoney(offer.total) + " · zaliczka " + asMoney(offer.deposit);
+        card.querySelector(".capacity")!.textContent = "Maksymalnie " + offer.capacity + " os.";
+        card.querySelector(".price strong")!.textContent = asMoney(offer.total);
+        card.querySelector(".quote")!.textContent = asMoney(offer.nightly) + " za noc, zaliczka " + asMoney(offer.deposit);
         const choose = card.querySelector("button")!;
         choose.setAttribute("aria-label", "Wybierz " + offer.name);
         choose.addEventListener("click", () => {

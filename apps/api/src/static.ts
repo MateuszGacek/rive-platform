@@ -15,8 +15,9 @@ const root = fileURLToPath(
 const hashes = new Set<string>()
 for (const file of globSync('**/*.html', { cwd: root })) {
   const html = readFileSync(root + file, 'utf8')
-  for (const match of html.matchAll(/<script[^>]*>([\s\S]+?)<\/script>/g)) {
-    hashes.add("'sha256-" + createHash('sha256').update(match[1]).digest('base64') + "'")
+  // An external script has an empty body. Match it too, or it would swallow the next inline script.
+  for (const match of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) {
+    if (match[1]) hashes.add("'sha256-" + createHash('sha256').update(match[1]).digest('base64') + "'")
   }
 }
 const app = express()
